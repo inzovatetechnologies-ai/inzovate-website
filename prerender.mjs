@@ -557,6 +557,9 @@ async function runPrerender() {
 
   console.log(`✅ Static HTML pre-rendering completed! Successfully generated ${count} route HTML files in dist/`);
 
+  // Cloudflare Pages SPA fallback: serve 404.html for any unmatched client-side routes
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), baseTemplate, 'utf-8');
+
   // Generate dynamic sitemap.xml for 100% route indexing coverage
   generateSitemap(PAGES);
 }
