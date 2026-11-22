@@ -19,14 +19,14 @@ export default function EbixScrollAnimator() {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-revealed");
-            } else {
-              entry.target.classList.remove("is-revealed");
+              // Keep revealed once triggered for instant, smooth UX without lag
+              observer.unobserve(entry.target);
             }
           });
         },
         {
-          rootMargin: "60px 0px 60px 0px",
-          threshold: 0.05,
+          rootMargin: "160px 0px 160px 0px",
+          threshold: 0.01,
         }
       );
 
@@ -41,12 +41,13 @@ export default function EbixScrollAnimator() {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("animate");
+              animObserver.unobserve(entry.target);
             }
           });
         },
         {
-          rootMargin: "100px 0px 100px 0px",
-          threshold: 0.02,
+          rootMargin: "160px 0px 160px 0px",
+          threshold: 0.01,
         }
       );
 

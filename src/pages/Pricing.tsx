@@ -540,12 +540,12 @@ function PricingCard({ plan, monthly, prices, onStartTrial, index }: PricingCard
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 36, scale: 0.965 }}
+      initial={{ opacity: 0, y: 14, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={{ once: true, margin: "140px 0px 50px 0px" }}
       transition={{
-        duration: 0.85,
-        delay,
+        duration: 0.35,
+        delay: delay * 0.35,
         ease: [0.2, 0.7, 0.2, 1],
       }}
       className="h-full flex flex-col ebix-card-wrapper"
@@ -731,12 +731,12 @@ export default function Pricing() {
 
   useEffect(() => {
     const scrollObserverOptions: IntersectionObserverInit = {
-      threshold: 0.05,
-      rootMargin: "0px 0px -40px 0px",
+      threshold: 0.01,
+      rootMargin: "150px 0px 50px 0px",
     };
 
     const ctaObserver = new IntersectionObserver(([entry]) => {
-      setCtaBannerAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) setCtaBannerAnimated(true);
     }, scrollObserverOptions);
 
     if (ctaBannerRef.current) {
@@ -744,7 +744,7 @@ export default function Pricing() {
     }
 
     const faqObserver = new IntersectionObserver(([entry]) => {
-      setFaqAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) setFaqAnimated(true);
     }, scrollObserverOptions);
 
     if (faqRef.current) {

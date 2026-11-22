@@ -47,14 +47,14 @@ function FadeIn({
   className?: string;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "60px 0px 60px 0px" });
+  const inView = useInView(ref, { once: true, margin: "140px 0px 50px 0px" });
   return (
     <div
       ref={ref}
       style={{
         opacity: inView ? 1 : 0,
-        transform: inView ? "none" : "translateY(20px)",
-        transition: `opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+        transform: inView ? "none" : "translateY(12px)",
+        transition: `opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) ${delay * 0.35}s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) ${delay * 0.35}s`,
       }}
       className={className}
     >
@@ -78,17 +78,19 @@ export default function Home() {
 
   useEffect(() => {
     const heroObserverOptions: IntersectionObserverInit = {
-      threshold: 0.05,
+      threshold: 0.01,
     };
 
     const scrollObserverOptions: IntersectionObserverInit = {
-      threshold: 0.02,
-      rootMargin: "0px 0px -80px 0px",
+      threshold: 0.01,
+      rootMargin: "160px 0px 60px 0px",
     };
 
     // Ebix-style Hero IntersectionObserver
     const heroObserver = new IntersectionObserver(([entry]) => {
-      setHeroAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) {
+        setHeroAnimated(true);
+      }
     }, heroObserverOptions);
 
     if (heroRef.current) {
@@ -97,7 +99,9 @@ export default function Home() {
 
     // Ebix-style Solutions Ecosystem (flipbox-section) IntersectionObserver
     const solutionsObserver = new IntersectionObserver(([entry]) => {
-      setSolutionsAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) {
+        setSolutionsAnimated(true);
+      }
     }, scrollObserverOptions);
 
     if (solutionsRef.current) {
@@ -106,7 +110,9 @@ export default function Home() {
 
     // Ebix-style Partnerships (homewhatweboxbg / whatareyou-animate) IntersectionObserver
     const partnersObserver = new IntersectionObserver(([entry]) => {
-      setPartnersAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) {
+        setPartnersAnimated(true);
+      }
     }, scrollObserverOptions);
 
     if (partnersRef.current) {
@@ -115,7 +121,9 @@ export default function Home() {
 
     // Ebix-style Careers / Image Hover Box IntersectionObserver
     const careersObserver = new IntersectionObserver(([entry]) => {
-      setCareersAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) {
+        setCareersAnimated(true);
+      }
     }, scrollObserverOptions);
 
     if (careersRef.current) {
@@ -124,7 +132,9 @@ export default function Home() {
 
     // Ebix-style Values & Principles (services-section) IntersectionObserver
     const valuesObserver = new IntersectionObserver(([entry]) => {
-      setValuesAnimated(entry.isIntersecting);
+      if (entry.isIntersecting) {
+        setValuesAnimated(true);
+      }
     }, scrollObserverOptions);
 
     if (valuesRef.current) {
@@ -180,12 +190,12 @@ export default function Home() {
             sculptureY={0}
             interactive={true}
             ambient={true}
-            ambientIntensity={0.7}
-            speed={0.85}
-            particleDensity={0.9}
-            liquid={1.1}
-            strength={1.1}
-            radius={240}
+            ambientIntensity={0.5}
+            speed={1.0}
+            particleDensity={0.4}
+            liquid={0.8}
+            strength={0.9}
+            radius={200}
             loadFonts={false}
             headingFont="var(--font-heading)"
             bodyFont="var(--font-sans)"

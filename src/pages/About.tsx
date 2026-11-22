@@ -32,15 +32,15 @@ const revealEase = [0.16, 1, 0.3, 1] as const;
 
 function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
+  const inView = useInView(ref, { once: true, margin: "140px 0px 50px 0px" });
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
       ref={ref}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
       animate={prefersReducedMotion || inView ? { opacity: 1, y: 0 } : {}}
-      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.85, delay, ease: revealEase }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.35, delay: delay * 0.35, ease: revealEase }}
       className={className}
     >
       {children}
@@ -173,7 +173,7 @@ function EbixAboutStatCard({
 
 function Statistics() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false, margin: "0px 0px -40px 0px" });
+  const inView = useInView(ref, { once: true, margin: "140px 0px 50px 0px" });
 
   return (
     <div
@@ -323,7 +323,7 @@ const leadersData: LeaderItem[] = [
 
 function JourneySection() {
   const journeyRef = useRef<HTMLDivElement>(null);
-  const journeyInView = useInView(journeyRef, { once: false, amount: 0.15 });
+  const journeyInView = useInView(journeyRef, { once: true, amount: 0.05 });
 
   return (
     <section
@@ -386,7 +386,7 @@ function JourneyToWhatWeDoDivider() {
 
 function IndustriesSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const sectionInView = useInView(sectionRef, { once: false, amount: 0.15 });
+  const sectionInView = useInView(sectionRef, { once: true, amount: 0.05 });
 
   return (
     <>
@@ -453,9 +453,9 @@ function IndustriesSection() {
 
 function MissionSection() {
   const missionRef = useRef<HTMLDivElement>(null);
-  const missionInView = useInView(missionRef, { once: false, margin: "-40px 0px -40px 0px" });
+  const missionInView = useInView(missionRef, { once: true, margin: "140px 0px 50px 0px" });
   const cardsRef = useRef<HTMLDivElement>(null);
-  const cardsInView = useInView(cardsRef, { once: false, margin: "-40px 0px -40px 0px" });
+  const cardsInView = useInView(cardsRef, { once: true, margin: "140px 0px 50px 0px" });
 
   const missionCards = [
     {
@@ -594,7 +594,7 @@ function MissionSection() {
 function MissionToJourneySection() {
   const [activeTab, setActiveTab] = useState<"execution" | "engineering" | "horizon">("execution");
   const sectionRef = useRef<HTMLElement>(null);
-  const sectionInView = useInView(sectionRef, { once: false, margin: "-40px 0px -40px 0px" });
+  const sectionInView = useInView(sectionRef, { once: true, margin: "140px 0px 50px 0px" });
 
   const tabData = {
     execution: {
@@ -819,9 +819,9 @@ function WhyMetricCounter({
 
 function WhyInzovateSection() {
   const whyRef = useRef<HTMLDivElement>(null);
-  const whyInView = useInView(whyRef, { once: false, amount: 0.15 });
+  const whyInView = useInView(whyRef, { once: true, amount: 0.05 });
   const metricsRef = useRef<HTMLDivElement>(null);
-  const metricsInView = useInView(metricsRef, { once: false, amount: 0.2 });
+  const metricsInView = useInView(metricsRef, { once: true, amount: 0.05 });
 
   const isCounting = metricsInView || whyInView;
 
@@ -993,7 +993,7 @@ function LinkedInIcon({ size = 15, className = "" }: { size?: number; className?
 
 function LeadershipSection() {
   const leadershipRef = useRef<HTMLDivElement>(null);
-  const leadershipInView = useInView(leadershipRef, { once: false, amount: 0.15 });
+  const leadershipInView = useInView(leadershipRef, { once: true, amount: 0.05 });
 
   const scrollToCards = () => {
     const el = document.getElementById("leadership-cards");
@@ -1203,7 +1203,7 @@ function LeadershipSection() {
 
 function VisionAndCta() {
   const ctaRef = useRef<HTMLDivElement>(null);
-  const ctaInView = useInView(ctaRef, { once: false, amount: 0.15 });
+  const ctaInView = useInView(ctaRef, { once: true, amount: 0.05 });
 
   return (
     <>

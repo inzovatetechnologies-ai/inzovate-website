@@ -166,6 +166,18 @@ function BlogPostRedirect() {
       />
     );
   }
+  if (
+    postSlug === "crm-vs-erp-whats-the-difference-and-which-does-your-business-need" ||
+    postSlug === "crm-vs-erp-difference-which-does-your-business-need" ||
+    postSlug === "crm-vs-erp"
+  ) {
+    return (
+      <Navigate
+        to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need"
+        replace
+      />
+    );
+  }
   return <Blog />;
 }
 
@@ -198,6 +210,9 @@ function Layout() {
             <Route path="/blogs/:postSlug" element={<BlogPostRedirect />} />
             <Route path="/blog/:postSlug" element={<BlogPostRedirect />} />
             <Route path="/crm-for-service-based-businesses" element={<Blog />} />
+            <Route path="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" element={<Blog />} />
+            <Route path="/crm-vs-erp-difference-which-does-your-business-need" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
+            <Route path="/crm-vs-erp" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
             <Route path="/10-essential-crm-features-every-growing-business-needs-in-2026" element={<Blog />} />
             <Route path="/10-essential-crm-features-2026" element={<Navigate to="/10-essential-crm-features-every-growing-business-needs-in-2026" replace />} />
             <Route path="/crm-software-growing-businesses-construction-transport-publishing" element={<Blog />} />

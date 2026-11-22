@@ -12,10 +12,10 @@ export default function LocationsHub() {
     .filter(Boolean);
 
   const gridRef = useRef<HTMLElement>(null);
-  const gridInView = useInView(gridRef, { once: false, amount: 0.15 });
+  const gridInView = useInView(gridRef, { once: true, amount: 0.05 });
 
   const summaryRef = useRef<HTMLElement>(null);
-  const summaryInView = useInView(summaryRef, { once: false, amount: 0.15 });
+  const summaryInView = useInView(summaryRef, { once: true, amount: 0.05 });
 
   return (
     <main className="bg-[#F8FAFC] text-slate-900 min-h-screen pt-16 sm:pt-20 pb-16 overflow-hidden">

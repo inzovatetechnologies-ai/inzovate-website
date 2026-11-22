@@ -276,6 +276,20 @@ const PAGES = [
     ]
   },
   {
+    route: '/crm-vs-erp-whats-the-difference-and-which-does-your-business-need',
+    title: 'CRM vs ERP: Differences, Benefits & Which to Choose | Inzovate Technologies',
+    heading: "CRM vs ERP: What's the Difference and Which Does Your Business Need?",
+    description: 'Looking for CRM or ERP software? Explore their differences, benefits and features to find the right business management solution.',
+    image: '/crm-vs-erp-differences.jpg',
+    features: [
+      'Customer Relationship Management vs Enterprise Resource Planning',
+      'Side-by-Side Feature Comparison Table',
+      'Real-World Industrial & Commercial Case Studies',
+      'Unified CRM and ERP Workflow Automation',
+      'Custom Software vs Ready-Made SaaS Selection Guide'
+    ]
+  },
+  {
     route: '/10-essential-crm-features-every-growing-business-needs-in-2026',
     title: '10 Essential CRM Features Every Growing Business Needs in 2026 | Inzovate',
     heading: '10 Essential CRM Features Every Growing Business Needs in 2026',
@@ -568,7 +582,7 @@ function generateSitemap(pages) {
     } else if (p.route.startsWith('/locations/')) {
       priority = '0.8';
       changefreq = 'monthly';
-    } else if (p.route.startsWith('/how-to-implement') || p.route.startsWith('/role-of-ai') || p.route.startsWith('/ai-automation') || p.route.startsWith('/crm-for-service-based-businesses') || p.route.startsWith('/10-essential-crm-features')) {
+    } else if (p.route.startsWith('/how-to-implement') || p.route.startsWith('/role-of-ai') || p.route.startsWith('/ai-automation') || p.route.startsWith('/crm-for-service-based-businesses') || p.route.startsWith('/crm-vs-erp') || p.route.startsWith('/10-essential-crm-features')) {
       priority = '0.95';
       changefreq = 'weekly';
     }
