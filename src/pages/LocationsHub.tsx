@@ -20,8 +20,8 @@ export default function LocationsHub() {
   return (
     <main className="bg-[#F8FAFC] text-slate-900 min-h-screen pt-16 sm:pt-20 pb-16 overflow-hidden">
       <SEO
-        title="Our Operating Locations | IT Company in Bhavani, Tiruchengode, Salem"
-        description="Inzovate Technologies Private Limited operates across Bhavani, Tiruchengode, and Salem, providing software development, web design, cloud, and IT consulting."
+        title="Our Operating Locations | IT Company in Bhavani, Tiruchengode • Namakkal • Komarapalayam, Salem"
+        description="Inzovate Technologies Private Limited operates across Bhavani, Tiruchengode • Namakkal • Komarapalayam, and Salem, providing software development, web design, cloud, and IT consulting."
         canonicalUrl="https://inzovate-technologies.com/locations"
         breadcrumbs={[
           { name: "Home", url: "/" },
@@ -57,7 +57,7 @@ export default function LocationsHub() {
 
           <div className="fade-left delay-2">
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              INZOVATE TECHNOLOGIES PRIVATE LIMITED maintains corporate offices and service hubs in Bhavani, Tiruchengode, and Salem.
+              INZOVATE TECHNOLOGIES PRIVATE LIMITED maintains corporate offices and service hubs in Bhavani, Tiruchengode • Namakkal • Komarapalayam, and Salem.
             </p>
           </div>
         </div>

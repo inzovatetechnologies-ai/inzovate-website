@@ -35,7 +35,7 @@ export const SEO_CONFIG = {
   siteUrl: "https://inzovate-technologies.com",
   defaultTitle: "Inzovate Technologies | IT Company & Software Development in Tamil Nadu",
   defaultDescription:
-    "INZOVATE TECHNOLOGIES PRIVATE LIMITED is a technology and software development company providing custom software, web development, mobile apps, AWS cloud, UI/UX design, and IT consulting across Bhavani, Erode, Salem, Tiruchengode, Namakkal, and Coimbatore.",
+    "INZOVATE TECHNOLOGIES PRIVATE LIMITED is a technology and software development company providing custom software, web development, mobile apps, AWS cloud, UI/UX design, and IT consulting across Bhavani, Erode, Salem, Tiruchengode • Namakkal • Komarapalayam, and Coimbatore.",
   defaultKeywords: SEO_KEYWORDS_STRING,
   keywordsList: ALL_SEO_KEYWORDS,
   categorizedKeywords: CATEGORIZED_SEO_KEYWORDS,
@@ -69,8 +69,8 @@ export const SEO_CONFIG = {
       isHQ: false,
     },
     tiruchengode: {
-      name: "Tiruchengode Delivery Center",
-      city: "Tiruchengode",
+      name: "Tiruchengode • Namakkal • Komarapalayam Delivery Center",
+      city: "Tiruchengode • Namakkal • Komarapalayam",
       region: "Namakkal, Tamil Nadu",
       country: "India",
       address: "Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu",

@@ -723,17 +723,21 @@ export default function ProductDetail() {
             </h2>
 
             <p className="fade-left careers-delay-3 text-slate-600 text-sm max-w-xl mx-auto mb-6 leading-relaxed">
-              We provide local implementation and support for {product.name} across Bhavani, Tiruchengode, and Salem.
+              We provide local implementation and support for {product.name} across Bhavani, Tiruchengode • Namakkal • Komarapalayam, and Salem.
             </p>
 
             <div className="fade-left careers-delay-3 flex flex-wrap justify-center gap-3 text-xs">
-              {["bhavani", "tiruchengode", "salem"].map((c) => (
+              {[
+                { slug: "bhavani", label: "Bhavani" },
+                { slug: "tiruchengode", label: "Tiruchengode • Namakkal • Komarapalayam" },
+                { slug: "salem", label: "Salem" },
+              ].map(({ slug, label }) => (
                 <Link
-                  key={c}
-                  to={`/locations/${c}`}
-                  className="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-colors capitalize font-semibold shadow-2xs hover:shadow-xs"
+                  key={slug}
+                  to={`/locations/${slug}`}
+                  className="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-colors font-semibold shadow-2xs hover:shadow-xs"
                 >
-                  {c}
+                  {label}
                 </Link>
               ))}
             </div>

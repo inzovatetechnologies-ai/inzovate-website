@@ -16,7 +16,7 @@ const DEFAULT_METAS = {
   legalName: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED',
   brandName: 'Inzovate Technologies',
   defaultTitle: 'Inzovate Technologies | Custom Enterprise Software & Web Development in Tamil Nadu',
-  defaultDescription: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED is an IT & software development company in Tamil Nadu. We build custom ERPs, CRMs, web applications, AWS cloud infrastructure, AI automation, and mobile apps across Bhavani, Erode, Salem, Tiruchengode, Namakkal, and Coimbatore.',
+  defaultDescription: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED is an IT & software development company in Tamil Nadu. We build custom ERPs, CRMs, web applications, AWS cloud infrastructure, AI automation, and mobile apps across Bhavani, Erode, Salem, Tiruchengode • Namakkal • Komarapalayam, and Coimbatore.',
   keywords: MASTER_KEYWORDS_STR
 };
 
@@ -166,10 +166,10 @@ const LOCATIONS = [
   },
   {
     slug: 'tiruchengode',
-    cityName: 'Tiruchengode',
-    title: 'Software & Web Development Company in Tiruchengode | Inzovate',
-    heading: 'Software & Web Development Center in Tiruchengode',
-    description: 'Inzovate Technologies provides software development, website design, and cloud solutions for educational institutions, textile units, and businesses in Tiruchengode.',
+    cityName: 'Tiruchengode • Namakkal • Komarapalayam',
+    title: 'Software & Web Development Company in Tiruchengode • Namakkal • Komarapalayam | Inzovate',
+    heading: 'Software & Web Development Center in Tiruchengode • Namakkal • Komarapalayam',
+    description: 'Inzovate Technologies provides software development, website design, and cloud solutions for educational institutions, textile units, and businesses in Tiruchengode • Namakkal • Komarapalayam.',
     address: 'Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu'
   },
   {
@@ -217,7 +217,7 @@ const PAGES = [
     route: '/locations',
     title: 'Service Locations & IT Centers | Inzovate Technologies',
     heading: 'Serving Businesses Across Tamil Nadu & Global Markets',
-    description: 'Explore Inzovate Technologies offices and service hubs in Bhavani, Coimbatore, Erode, Salem, Tiruchengode, and Namakkal.'
+    description: 'Explore Inzovate Technologies offices and service hubs in Bhavani, Coimbatore, Erode, Salem, and Tiruchengode • Namakkal • Komarapalayam.'
   },
   {
     route: '/strategic-partnerships',

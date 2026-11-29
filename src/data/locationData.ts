@@ -177,28 +177,28 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
 
   tiruchengode: {
     slug: "tiruchengode",
-    cityName: "Tiruchengode",
+    cityName: "Tiruchengode • Namakkal • Komarapalayam",
     priority: 4,
-    metaTitle: "IT Company in Tiruchengode | Web & Software Development | Inzovate",
-    metaDescription: "Inzovate Technologies operates a dedicated Technology Delivery Center in Tiruchengode, providing software development, web applications, and IT consulting.",
-    h1Title: "IT Company & Tech Delivery Center in Tiruchengode",
+    metaTitle: "IT Company in Tiruchengode • Namakkal • Komarapalayam | Web & Software Development | Inzovate",
+    metaDescription: "Inzovate Technologies operates a dedicated Technology Delivery Center in Tiruchengode • Namakkal • Komarapalayam, providing software development, web applications, and IT consulting.",
+    h1Title: "IT Company & Tech Delivery Center in Tiruchengode • Namakkal • Komarapalayam",
     intro: "Serving Tiruchengode, Namakkal and Komarapalayam, Inzovate Technologies Private Limited builds robust digital products, web applications, and enterprise software for regional and global enterprises.",
     address: "Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+Rajalakshmi+Complex,+NH+47,+Main+Road,+near+New+Bus+Stand,+Bhavani,+Tamil+Nadu+638301",
     serviceAreas: ["Tiruchengode", "Namakkal", "Komarapalayam"],
     localServices: [
       {
-        title: "Software & Web Development in Tiruchengode",
+        title: "Software & Web Development in Tiruchengode • Namakkal • Komarapalayam",
         description: "Custom web software, educational portals, institutional systems, and business automation platforms.",
         linkSlug: "software-development",
       },
       {
-        title: "UI/UX & Mobile App Design in Tiruchengode",
+        title: "UI/UX & Mobile App Design in Tiruchengode • Namakkal • Komarapalayam",
         description: "Engaging user interface design and Android/iOS app development built with React Native and Flutter.",
         linkSlug: "ui-ux-design",
       },
       {
-        title: "AWS Cloud & DevOps in Tiruchengode",
+        title: "AWS Cloud & DevOps in Tiruchengode • Namakkal • Komarapalayam",
         description: "Automated deployment pipelines, cloud hosting, server security, and backup infrastructure.",
         linkSlug: "aws-services",
       },
@@ -210,7 +210,7 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
     ],
     faqs: [
       {
-        question: "Where is Inzovate's delivery center located in Tiruchengode?",
+        question: "Where is Inzovate's delivery center located in Tiruchengode • Namakkal • Komarapalayam?",
         answer: "Our delivery center and services are located at Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu.",
       },
     ],
@@ -225,7 +225,7 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
     h1Title: "IT & Software Solutions Company in Namakkal",
     intro: "Inzovate Technologies brings enterprise software engineering and modern web development to businesses across Namakkal district. We help logistics, poultry, manufacturing, and commercial sectors modernize their software operations.",
     address: "Namakkal Region & Service Hub, Tamil Nadu, India",
-    serviceAreas: ["Namakkal Town", "Tiruchengode", "Rasipuram", "Paramathi Velur", "Mohanur"],
+    serviceAreas: ["Namakkal Town", "Tiruchengode • Namakkal • Komarapalayam", "Rasipuram", "Paramathi Velur", "Mohanur"],
     localServices: [
       {
         title: "Custom Software for Namakkal Businesses",
@@ -244,7 +244,7 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
       },
     ],
     whyChooseUs: [
-      "Direct technical coverage across Namakkal district through our nearby Tiruchengode delivery center.",
+      "Direct technical coverage across Namakkal district through our nearby Tiruchengode • Namakkal • Komarapalayam delivery center.",
       "Custom software designed for regional industry workflows (logistics, agriculture, retail).",
       "Reliable support and long-term tech partnership.",
     ],

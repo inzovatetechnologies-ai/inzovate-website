@@ -70,7 +70,7 @@ const locations = [
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Brenton,+GRAND+BRENTON,+Bus+Stop,+281,+Avinashi+Rd,+next+to+Varadharaja+Mills,+Periyar+Nagar,+Coimbatore,+Tamil+Nadu+641004",
   },
   {
-    city: "Tiruchengode, Namakkal and Komarapalayam",
+    city: "Tiruchengode • Namakkal • Komarapalayam",
     desc: "Technology delivery center",
     tag: "Tamil Nadu, India",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+Rajalakshmi+Complex,+NH+47,+Main+Road,+near+New+Bus+Stand,+Bhavani,+Tamil+Nadu+638301",
@@ -286,7 +286,7 @@ export default function Contact() {
     <main className="bg-[#FFFFFF] text-slate-900 min-h-screen selection:bg-blue-600 selection:text-white overflow-hidden">
       <SEO
         title="Contact Us | INZOVATE TECHNOLOGIES PRIVATE LIMITED"
-        description="Get in touch with INZOVATE TECHNOLOGIES PRIVATE LIMITED. Contact our offices in Bhavani, Salem, Tiruchengode, and Coimbatore for software and IT consulting."
+        description="Get in touch with INZOVATE TECHNOLOGIES PRIVATE LIMITED. Contact our offices in Bhavani, Salem, Tiruchengode • Namakkal • Komarapalayam, and Coimbatore for software and IT consulting."
         canonical="https://inzovate-technologies.com/contact"
         keywordString="Inzovate Technologies, Contact Inzovate Technologies, software company address Bhavani, IT office Salem, tech company email, software consultation Tamil Nadu"
         pageType="website"

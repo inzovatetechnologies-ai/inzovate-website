@@ -282,7 +282,7 @@ export const LOCALIZED_KEYWORDS = [
   "AWS cloud consultant in Coimbatore",
   "software development company in Salem",
   "software development company in Namakkal",
-  "software development company in Tiruchengode",
+  "software development company in Tiruchengode • Namakkal • Komarapalayam",
   "ERP software provider in Tamil Nadu",
   "CRM implementation services Tamil Nadu",
   "HR payroll software Tamil Nadu",
