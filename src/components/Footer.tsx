@@ -44,7 +44,9 @@ const NAV_COLS = [
     icon: MapPin,
     links: [
       { label: 'Bhavani HQ', href: '/locations/bhavani' },
-      { label: 'Tiruchengode • Namakkal • Komarapalayam Hub', href: '/locations/tiruchengode' },
+      { label: 'Tiruchengode Hub', href: '/locations/tiruchengode' },
+      { label: 'Namakkal Hub', href: '/locations/namakkal' },
+      { label: 'Komarapalayam Hub', href: '/locations/tiruchengode' },
       { label: 'Salem Tech Park', href: '/locations/salem' },
       { label: 'View All Locations', href: '/locations' },
     ],
