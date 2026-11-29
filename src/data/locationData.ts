@@ -182,10 +182,10 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
     metaTitle: "IT Company in Tiruchengode | Web & Software Development | Inzovate",
     metaDescription: "Inzovate Technologies operates a dedicated Technology Delivery Center in Tiruchengode, providing software development, web applications, and IT consulting.",
     h1Title: "IT Company & Tech Delivery Center in Tiruchengode",
-    intro: "With a dedicated Technology Delivery Center at KSRCE Neo in Tiruchengode, Inzovate Technologies Private Limited builds robust digital products, web applications, and enterprise software for regional and global enterprises.",
-    address: "INZOVATE TECHNOLOGIES Pvt. Ltd., NO:309, Mercury Block KSRCE Neo, Tiruchengode, Tamil Nadu 637215",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+NO:309,+Mercury+Block+KSRCE+Neo,+R-NO:309,+Tiruchengode,+Tamil+Nadu+637215",
-    serviceAreas: ["Tiruchengode Town", "KSR Campus Region", "Sankari Road", "Namakkal Highway", "Velur"],
+    intro: "Serving Tiruchengode, Namakkal and Komarapalayam, Inzovate Technologies Private Limited builds robust digital products, web applications, and enterprise software for regional and global enterprises.",
+    address: "Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+Rajalakshmi+Complex,+NH+47,+Main+Road,+near+New+Bus+Stand,+Bhavani,+Tamil+Nadu+638301",
+    serviceAreas: ["Tiruchengode", "Namakkal", "Komarapalayam"],
     localServices: [
       {
         title: "Software & Web Development in Tiruchengode",
@@ -204,14 +204,14 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
       },
     ],
     whyChooseUs: [
-      "Dedicated Technology Delivery Center located inside the KSRCE Neo tech facility.",
+      "Technology delivery and software engineering services across Tiruchengode, Namakkal and Komarapalayam.",
       "Skilled software engineers experienced in modern JavaScript, cloud, and AI frameworks.",
       "Ideal technology partner for educational institutions, businesses, and startups.",
     ],
     faqs: [
       {
         question: "Where is Inzovate's delivery center located in Tiruchengode?",
-        answer: "Our delivery center is located at Room NO:309, Mercury Block, KSRCE Neo, Tiruchengode, Tamil Nadu.",
+        answer: "Our delivery center and services are located at Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu.",
       },
     ],
   },

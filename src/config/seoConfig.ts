@@ -73,8 +73,8 @@ export const SEO_CONFIG = {
       city: "Tiruchengode",
       region: "Namakkal, Tamil Nadu",
       country: "India",
-      address: "INZOVATE TECHNOLOGIES Pvt. Ltd., NO:309, Mercury Block KSRCE Neo, Tiruchengode, Tamil Nadu 637215",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+NO:309,+Mercury+Block+KSRCE+Neo,+R-NO:309,+Tiruchengode,+Tamil+Nadu+637215",
+      address: "Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=INZOVATE+TECHNOLOGIES+Pvt.+Ltd.,+Rajalakshmi+Complex,+NH+47,+Main+Road,+near+New+Bus+Stand,+Bhavani,+Tamil+Nadu+638301",
       isHQ: false,
     },
     salem: {

@@ -170,7 +170,7 @@ const LOCATIONS = [
     title: 'Software & Web Development Company in Tiruchengode | Inzovate',
     heading: 'Software & Web Development Center in Tiruchengode',
     description: 'Inzovate Technologies provides software development, website design, and cloud solutions for educational institutions, textile units, and businesses in Tiruchengode.',
-    address: 'INZOVATE TECHNOLOGIES Pvt. Ltd., NO:309, Mercury Block KSRCE Neo, Tiruchengode, Tamil Nadu 637215'
+    address: 'Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu'
   },
   {
     slug: 'namakkal',
