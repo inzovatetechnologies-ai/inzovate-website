@@ -18,6 +18,7 @@ const LocationsHub = lazy(() => import("./pages/LocationsHub"));
 const LocationDetail = lazy(() => import("./pages/LocationDetail"));
 const Partnerships = lazy(() => import("./pages/Partnerships"));
 const Careers = lazy(() => import("./pages/Careers"));
+const VerifyCertificate = lazy(() => import("./pages/VerifyCertificate"));
 const Blog = lazy(() => import("./pages/blog"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -262,6 +263,7 @@ function Layout() {
 
             {/* HRM & Payroll Landing Pages */}
             <Route path="/hrm-payroll-engine" element={<HrmPayrollEngine />} />
+            <Route path="/verify-certificate" element={<VerifyCertificate />} />
             <Route path="/products/hrm/payroll-engine" element={<Navigate to="/hrm-payroll-engine" replace />} />
             <Route path="/hrm-biometric-attendance" element={<HrmBiometricAttendance />} />
             <Route path="/products/hrm/biometric-attendance" element={<Navigate to="/hrm-biometric-attendance" replace />} />
