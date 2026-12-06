@@ -25,6 +25,13 @@ import {
   Clock,
   BarChart3,
   Check,
+  GraduationCap,
+  Award,
+  FileCheck2,
+  Building2,
+  Smartphone,
+  Bug,
+  Database,
 } from "lucide-react";
 import DemoModal from "../components/DemoModal";
 import SEO from "../components/SEO";
@@ -173,8 +180,211 @@ const jobListings = [
   },
 ];
 
+interface InternshipTrack {
+  title: string;
+  category: "Technical" | "HR & Business";
+  skills: string;
+  durations: string;
+  eligibility: string;
+  icon: any;
+  badgeColor: string;
+}
+
+const INTERNSHIP_TRACKS: InternshipTrack[] = [
+  {
+    title: "Full-Stack Web Development Intern",
+    category: "Technical",
+    skills: "React.js • Node.js • TypeScript • REST APIs",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.E / B.Tech / MCA / B.Sc CS",
+    icon: Code2,
+    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+  },
+  {
+    title: "Frontend & Interactive UI Intern",
+    category: "Technical",
+    skills: "React.js • Next.js • Tailwind CSS • Framer Motion",
+    durations: "15D / 1M / 3M",
+    eligibility: "College Students & Freshers",
+    icon: Monitor,
+    badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
+  {
+    title: "Backend & Database Engineering Intern",
+    category: "Technical",
+    skills: "Node.js • Python • PostgreSQL • System Design",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.E / B.Tech / MCA / M.Sc",
+    icon: Database,
+    badgeColor: "bg-cyan-50 text-cyan-800 border-cyan-200",
+  },
+  {
+    title: "AWS Cloud & DevOps Intern",
+    category: "Technical",
+    skills: "AWS EC2 / S3 • Docker • CI/CD Pipelines • Linux",
+    durations: "1M / 3M / 6M",
+    eligibility: "CSE / IT / ECE / Cloud Aspirants",
+    icon: Cloud,
+    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+  {
+    title: "AI, Machine Learning & Automation Intern",
+    category: "Technical",
+    skills: "Python • LLM APIs • Prompt Engineering • Workflows",
+    durations: "1M / 3M / 6M",
+    eligibility: "AI&DS / CSE / IT / Fresh Graduates",
+    icon: Bot,
+    badgeColor: "bg-violet-50 text-violet-700 border-violet-200",
+  },
+  {
+    title: "Mobile App Development Intern",
+    category: "Technical",
+    skills: "React Native • Flutter • Android / iOS UI",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.E / B.Tech / BCA / MCA",
+    icon: Smartphone,
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  {
+    title: "UI/UX & Product Design Intern",
+    category: "Technical",
+    skills: "Figma • Wireframing • Prototyping • Design Systems",
+    durations: "15D / 1M / 3M",
+    eligibility: "All Graduates & Design Enthusiasts",
+    icon: Layers,
+    badgeColor: "bg-pink-50 text-pink-700 border-pink-200",
+  },
+  {
+    title: "Data Analytics & Power BI Intern",
+    category: "Technical",
+    skills: "SQL • Power BI • Excel Analytics • Dashboards",
+    durations: "15D / 1M / 3M",
+    eligibility: "B.Sc / B.Com / B.E / MBA",
+    icon: BarChart3,
+    badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
+  },
+  {
+    title: "Software Testing & QA Automation Intern",
+    category: "Technical",
+    skills: "Manual Testing • API Testing • Bug Tracking",
+    durations: "15D / 1M / 3M",
+    eligibility: "CSE / IT / BCA / B.Sc",
+    icon: Bug,
+    badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
+  },
+  {
+    title: "Enterprise ERP & Zoho CRM Intern",
+    category: "Technical",
+    skills: "Zoho CRM • ERP Modules • Business Workflows",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.E / B.Tech / MBA / MCA",
+    icon: Workflow,
+    badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
+  },
+  {
+    title: "Cybersecurity & Ethical Hacking Intern",
+    category: "Technical",
+    skills: "Network Security • OWASP • Vulnerability Testing",
+    durations: "1M / 3M / 6M",
+    eligibility: "CSE / IT / Cyber Security Students",
+    icon: Shield,
+    badgeColor: "bg-red-50 text-red-700 border-red-200",
+  },
+  {
+    title: "Python, Django & FastAPI Developer Intern",
+    category: "Technical",
+    skills: "Python • Django / FastAPI • REST APIs • Automation",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.E / B.Tech / BCA / MCA / B.Sc",
+    icon: Code2,
+    badgeColor: "bg-yellow-50 text-yellow-800 border-yellow-200",
+  },
+  {
+    title: "Java & Spring Boot Developer Intern",
+    category: "Technical",
+    skills: "Core Java • Spring Boot • Microservices • MySQL",
+    durations: "1M / 3M / 6M",
+    eligibility: "CSE / IT / MCA / Fresh Graduates",
+    icon: FolderKanban,
+    badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
+  {
+    title: "Embedded Systems & IoT Intern",
+    category: "Technical",
+    skills: "Arduino • ESP32 • Sensors • Cloud IoT Integration",
+    durations: "15D / 1M / 3M",
+    eligibility: "ECE / EEE / Mechatronics / IoT",
+    icon: Globe,
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
+  {
+    title: "WordPress, Shopify & E-Commerce Intern",
+    category: "Technical",
+    skills: "WordPress • WooCommerce • Shopify • On-Page SEO",
+    durations: "15D / 1M / 3M",
+    eligibility: "All Graduates & Web Enthusiasts",
+    icon: Monitor,
+    badgeColor: "bg-cyan-50 text-cyan-800 border-cyan-200",
+  },
+  {
+    title: "Graphic & Motion Design Intern",
+    category: "Technical",
+    skills: "Photoshop • Illustrator • Brand Assets • Motion UI",
+    durations: "15D / 1M / 3M",
+    eligibility: "Visual Comm / Design / Any Degree",
+    icon: Sparkles,
+    badgeColor: "bg-pink-50 text-pink-700 border-pink-200",
+  },
+  {
+    title: "HR & Talent Acquisition Intern",
+    category: "HR & Business",
+    skills: "Resume Screening • Onboarding • Campus Coordination",
+    durations: "1M / 3M / 6M",
+    eligibility: "MBA HR / BBA / Any Graduate",
+    icon: UserCheck,
+    badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+  },
+  {
+    title: "Business Development Executive (BDE) Intern",
+    category: "HR & Business",
+    skills: "Client Outreach • Lead Generation • Product Demos",
+    durations: "1M / 3M / 6M",
+    eligibility: "MBA / BBA / B.E / Any Graduate",
+    icon: TrendingUp,
+    badgeColor: "bg-orange-50 text-orange-800 border-orange-200",
+  },
+  {
+    title: "Digital Marketing & Growth Intern",
+    category: "HR & Business",
+    skills: "SEO • LinkedIn & Social Strategy • Content Growth",
+    durations: "15D / 1M / 3M",
+    eligibility: "BBA / MBA / Visual Comm / Freshers",
+    icon: Sparkles,
+    badgeColor: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200",
+  },
+  {
+    title: "Operations & Project Coordination Intern",
+    category: "HR & Business",
+    skills: "Agile Tracking • Client Reporting • Team Coordination",
+    durations: "1M / 3M / 6M",
+    eligibility: "MBA / BBA / B.E / Management",
+    icon: Briefcase,
+    badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
+  },
+  {
+    title: "Corporate Finance, GST & Accounts Intern",
+    category: "HR & Business",
+    skills: "GST Billing • Zoho Books • Tally • Reconciliation",
+    durations: "1M / 3M / 6M",
+    eligibility: "B.Com / M.Com / MBA Finance",
+    icon: BarChart3,
+    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+  },
+];
+
 export default function Careers() {
   const [filter, setFilter] = useState("All");
+  const [internTab, setInternTab] = useState<"All" | "Technical" | "HR & Business">("All");
   const [applyModalOpen, setApplyModalOpen] = useState(false);
   const [selectedRole, setSelectedRole] = useState("General Application");
 
@@ -277,6 +487,13 @@ export default function Careers() {
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-7 py-4 text-[15px] font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(37,99,235,0.32)]"
                 >
                   View Open Positions <ArrowRight size={16} />
+                </a>
+                <a
+                  href="#internships"
+                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/80 px-7 py-4 text-[15px] font-bold text-blue-700 shadow-xs transition-all hover:-translate-y-0.5 hover:bg-blue-100/80 hover:border-blue-300"
+                >
+                  <GraduationCap size={18} />
+                  Student Internships
                 </a>
                 <button
                   onClick={() => openApplyModal("General Job Application")}
@@ -529,6 +746,250 @@ export default function Careers() {
                 </FadeIn>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 3.5 — CORPORATE INTERNSHIP & ACADEMIC IMMERSION PROGRAM ── */}
+      <section
+        id="internships"
+        className="relative py-20 lg:py-24 bg-gradient-to-b from-[#F8FAFC] via-white to-[#F8FAFC] border-t border-slate-200 overflow-hidden"
+      >
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          {/* Header */}
+          <FadeIn className="max-w-3xl mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-200 bg-blue-50/90 mb-4 shadow-xs">
+              <GraduationCap size={14} className="text-blue-600" />
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-blue-700 font-mono">
+                CORPORATE INTERNSHIP &amp; ACADEMIC IMMERSION
+              </span>
+            </div>
+
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-4"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              Launch Your Career with{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 bg-clip-text text-transparent">
+                Real-World Industry Experience.
+              </span>
+            </h2>
+
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Designed for ambitious college students and fresh graduates. Gain hands-on exposure to enterprise software engineering, AWS cloud, AI automation, HR, and business development—guided directly by our senior team.
+            </p>
+
+            {/* Duration Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 mt-6">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
+                Program Durations:
+              </span>
+              {[
+                "15 Days (In-Plant Training)",
+                "1 Month Internship",
+                "3 Months Semester Track",
+                "6 Months Final Year Project",
+              ].map((d) => (
+                <span
+                  key={d}
+                  className="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-2xs"
+                >
+                  {d}
+                </span>
+              ))}
+            </div>
+          </FadeIn>
+
+          {/* 4-Step Merit Selection & Mentorship Process */}
+          <FadeIn className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+            {[
+              {
+                step: "01",
+                title: "Apply Online",
+                desc: "Submit your academic profile, preferred domain, and duration.",
+                icon: FileCheck2,
+                color: "text-blue-600 bg-blue-50 border-blue-200",
+              },
+              {
+                step: "02",
+                title: "Skill Screening",
+                desc: "Short aptitude & technical evaluation aligned with university norms.",
+                icon: UserCheck,
+                color: "text-indigo-600 bg-indigo-50 border-indigo-200",
+              },
+              {
+                step: "03",
+                title: "Live Project Mentorship",
+                desc: "Work on real enterprise modules with senior engineers & leads.",
+                icon: Rocket,
+                color: "text-emerald-600 bg-emerald-50 border-emerald-200",
+              },
+              {
+                step: "04",
+                title: "Certificate & PPO",
+                desc: "Earn an official completion certificate & Pre-Placement Offer chance.",
+                icon: Award,
+                color: "text-amber-600 bg-amber-50 border-amber-200",
+              },
+            ].map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="p-5 rounded-2xl border border-slate-200 bg-white shadow-xs hover:shadow-md hover:border-blue-300 transition-all"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div
+                      className={`w-10 h-10 rounded-xl border flex items-center justify-center ${item.color}`}
+                    >
+                      <IconComp size={19} />
+                    </div>
+                    <span className="text-xs font-extrabold font-mono text-slate-400">
+                      STEP {item.step}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900 mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </FadeIn>
+
+          {/* Filter Tabs for Internship Tracks */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div>
+              <h3
+                className="text-2xl font-extrabold text-slate-900 tracking-tight"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Available Internship Tracks (21 Roles)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Select a technical, HR, or business track to apply for the upcoming batch.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-full border border-slate-200">
+              {(["All", "Technical", "HR & Business"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setInternTab(tab)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    internTab === tab
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {tab === "All" ? "All Tracks (21)" : tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Internship Role Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+            {INTERNSHIP_TRACKS.filter(
+              (t) => internTab === "All" || t.category === internTab
+            ).map((track, idx) => {
+              const IconComp = track.icon;
+              return (
+                <motion.div
+                  key={track.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.25, delay: (idx % 3) * 0.05 }}
+                  whileHover={{ y: -4 }}
+                  className="p-6 rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                        <IconComp size={21} />
+                      </div>
+                      <span
+                        className={`text-[10.5px] font-bold px-2.5 py-1 rounded-full border ${track.badgeColor}`}
+                      >
+                        {track.category}
+                      </span>
+                    </div>
+
+                    <h4
+                      className="text-base font-bold text-slate-900 mb-1.5 leading-snug"
+                      style={{ fontFamily: "var(--font-heading)" }}
+                    >
+                      {track.title}
+                    </h4>
+
+                    <p className="text-xs text-slate-600 font-medium mb-4">
+                      {track.skills}
+                    </p>
+
+                    <div className="space-y-1.5 text-[11.5px] text-slate-500 border-t border-slate-100 pt-3 mb-5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-slate-700">Duration:</span>
+                        <span>{track.durations}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-slate-700">Eligibility:</span>
+                        <span>{track.eligibility}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openApplyModal(`Internship: ${track.title}`)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer group"
+                  >
+                    <span>Apply for Internship</span>
+                    <ArrowRight
+                      size={14}
+                      className="group-hover:translate-x-1 transition-transform"
+                    />
+                  </button>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Academic Partnership / For Colleges & Placement Cells Banner */}
+          <div className="rounded-3xl border border-blue-200/80 bg-gradient-to-r from-blue-50 via-white to-indigo-50 p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex items-start gap-4 max-w-2xl">
+              <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                <Building2 size={24} />
+              </div>
+              <div>
+                <span className="text-[10.5px] font-extrabold uppercase tracking-widest text-blue-700 font-mono">
+                  FOR COLLEGES, HODs &amp; PLACEMENT CELLS
+                </span>
+                <h3
+                  className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 mb-2"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
+                  University-Compliant Internships, MoUs &amp; Industrial Visits
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  We partner with engineering and arts &amp; science institutions across Tamil Nadu for structured student internships, official offer letters, attendance tracking, and verified completion certificates.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => openApplyModal("Academic MoU / College Internship Enquiry")}
+                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer flex items-center gap-2"
+              >
+                <span>Partner With Us</span>
+                <ArrowRight size={15} />
+              </button>
+            </div>
           </div>
         </div>
       </section>

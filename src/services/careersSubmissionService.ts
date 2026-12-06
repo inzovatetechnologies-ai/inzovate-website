@@ -7,6 +7,7 @@ export interface CareersFormData {
   phone: string;
   experience: string;
   position: string;
+  isInternship?: boolean;
   resumeUrl: string;
   resumeBase64?: string;
   resumeFileName?: string;
@@ -65,6 +66,11 @@ export async function submitCareersForm(
   const publicKey = CAREERS_CONFIG.EMAILJS_PUBLIC_KEY;
   const webAppUrl = CAREERS_CONFIG.GOOGLE_SHEETS_WEB_APP_URL;
 
+  const isIntern = Boolean(
+    formData.isInternship || /internship|intern\b|academic mou/i.test(formData.position)
+  );
+  const cleanPosition = formData.position.replace(/^Internship:\s*/i, "").trim();
+
   // 1. Send Email directly via Dedicated SMTP Server to inzovatetech@gmail.com
   try {
     const apiEndpoint = import.meta.env.VITE_API_URL
@@ -75,13 +81,17 @@ export async function submitCareersForm(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        form_type: `Job Application: ${formData.position}`,
+        form_type: isIntern
+          ? `Internship Application: ${cleanPosition}`
+          : `Job Application: ${cleanPosition}`,
         full_name: formData.name,
         email: formData.email,
         phone: formData.phone,
         message: formData.message,
         destination_email: "inzovatetech@gmail.com",
-        subject: `💼 [JOB & INTERNSHIP APPLICATION] ${formData.position} - ${formData.name}`,
+        subject: isIntern
+          ? `🎓 [INTERNSHIP APPLICATION] ${cleanPosition} - ${formData.name}`
+          : `💼 [JOB APPLICATION] ${cleanPosition} - ${formData.name}`,
         resume_base64: formData.resumeBase64,
         resume_file_name: formData.resumeFileName,
       }),
@@ -122,8 +132,10 @@ export async function submitCareersForm(
         experience_level: formData.experience,
         experience: formData.experience,
         
-        position_applying_for: formData.position,
-        position: formData.position,
+        application_type: isIntern ? "Internship Application" : "Job Application",
+        form_type: isIntern ? "Internship Application" : "Job Application",
+        position_applying_for: isIntern ? `[INTERNSHIP] ${cleanPosition}` : cleanPosition,
+        position: isIntern ? `[INTERNSHIP] ${cleanPosition}` : cleanPosition,
         
         resume_url: formData.resumeUrl || (formData.resumeFileName ? `File: ${formData.resumeFileName}` : "Not provided"),
         resume: formData.resumeUrl || (formData.resumeFileName ? `File: ${formData.resumeFileName}` : "Not provided"),

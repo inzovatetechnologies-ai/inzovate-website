@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle, Loader2, Briefcase, FileText, Upload, Trash2 } from "lucide-react";
+import { X, CheckCircle, Loader2, Briefcase, FileText, Upload, Trash2, GraduationCap } from "lucide-react";
 import { submitCareersForm } from "../services/careersSubmissionService";
 import { sendUnifiedEmail } from "../services/emailService";
 
@@ -35,7 +35,32 @@ const jobPositions = [
   "AI & Machine Learning Engineer",
   "General Job Application",
 ];
-const experienceLevels = ["0–2 Years", "2–4 Years", "4–6 Years", "6+ Years", "Fresher"];
+
+const internshipPositions = [
+  "Internship: Full-Stack Web Development Intern",
+  "Internship: Frontend & Interactive UI Intern",
+  "Internship: Backend & Database Engineering Intern",
+  "Internship: AWS Cloud & DevOps Intern",
+  "Internship: AI, Machine Learning & Automation Intern",
+  "Internship: Mobile App Development Intern",
+  "Internship: UI/UX & Product Design Intern",
+  "Internship: Data Analytics & Power BI Intern",
+  "Internship: Software Testing & QA Automation Intern",
+  "Internship: Enterprise ERP & Zoho CRM Intern",
+  "Internship: Cybersecurity & Ethical Hacking Intern",
+  "Internship: Python, Django & FastAPI Developer Intern",
+  "Internship: Java & Spring Boot Developer Intern",
+  "Internship: Embedded Systems & IoT Intern",
+  "Internship: WordPress, Shopify & E-Commerce Intern",
+  "Internship: Graphic & Motion Design Intern",
+  "Internship: HR & Talent Acquisition Intern",
+  "Internship: Business Development Executive (BDE) Intern",
+  "Internship: Digital Marketing & Growth Intern",
+  "Internship: Operations & Project Coordination Intern",
+  "Internship: Corporate Finance, GST & Accounts Intern",
+  "Academic MoU / College Internship Enquiry",
+];
+const experienceLevels = ["0–2 Years", "2–4 Years", "4–6 Years", "6+ Years", "Fresher", "College Student"];
 
 interface Props {
   open: boolean;
@@ -74,11 +99,17 @@ export default function DemoModal({
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const isInternshipMode = Boolean(
+    isJobApplication && /internship|intern\b|academic mou/i.test(form.position || defaultProduct)
+  );
+
   useEffect(() => {
+    const isIntern = /internship|intern\b|academic mou/i.test(defaultProduct || "");
     setForm((f) => ({
       ...f,
       product: defaultProduct,
       position: defaultProduct || "General Job Application",
+      experience: isIntern ? "College Student" : f.experience,
     }));
     setState("idle");
     setErrors({});
@@ -165,6 +196,7 @@ export default function DemoModal({
           phone: form.phone,
           experience: form.experience,
           position: form.position,
+          isInternship: isInternshipMode,
           resumeUrl: form.resumeUrl || (resumeFile ? `${resumeFile.name} (${resumeFile.size})` : "Not provided"),
           resumeBase64: resumeFile?.base64 || "",
           resumeFileName: resumeFile?.name || "",
@@ -288,14 +320,18 @@ export default function DemoModal({
                   <CheckCircle size={36} />
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] mb-3" style={{ fontFamily: "var(--font-heading)" }}>
-                  {isJobApplication
+                  {isInternshipMode
+                    ? "Internship Application Submitted!"
+                    : isJobApplication
                     ? "Application Submitted!"
                     : isServiceInquiry
                     ? "Service Inquiry Received!"
                     : "Request Received"}
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed max-w-xs">
-                  {isJobApplication
+                  {isInternshipMode
+                    ? "Thank you for applying for an Internship at INZOVATE TECHNOLOGIES. Our Academic & HR team will review your profile and reach out soon."
+                    : isJobApplication
                     ? "Thank you for applying to INZOVATE TECHNOLOGIES. Our HR team will review your application and contact you soon."
                     : isServiceInquiry
                     ? "Thank you for reaching out. Our technical solutions team will review your requirements and get back to you within 24 hours."
@@ -318,7 +354,9 @@ export default function DemoModal({
                   type="hidden"
                   name="form_type"
                   value={
-                    isJobApplication
+                    isInternshipMode
+                      ? "Internship Application"
+                      : isJobApplication
                       ? "Job Application"
                       : isServiceInquiry
                       ? "Service Consultation"
@@ -327,7 +365,9 @@ export default function DemoModal({
                 />
 
                 <div className="flex items-center gap-2.5 mb-2">
-                  {isJobApplication ? (
+                  {isInternshipMode ? (
+                    <GraduationCap size={22} className="text-[#1746A2]" />
+                  ) : isJobApplication ? (
                     <Briefcase size={22} className="text-[#1746A2]" />
                   ) : !isServiceInquiry ? (
                     <FileText size={22} className="text-[#1746A2]" />
@@ -336,7 +376,9 @@ export default function DemoModal({
                     className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight"
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
-                    {isJobApplication
+                    {isInternshipMode
+                      ? "Apply for Internship"
+                      : isJobApplication
                       ? "Apply for Position"
                       : isServiceInquiry
                       ? "Request Service Consultation"
@@ -344,7 +386,9 @@ export default function DemoModal({
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
-                  {isJobApplication
+                  {isInternshipMode
+                    ? "Apply for our Corporate Internship & Academic Immersion Program. Fill in your details, college, and preferred duration below."
+                    : isJobApplication
                     ? "Join our technology team. Fill in your details below to apply for your desired position."
                     : isServiceInquiry
                     ? "Tell us about your project requirements and our engineering team will get back to you."
@@ -385,7 +429,7 @@ export default function DemoModal({
                   <div className="grid grid-cols-1 gap-4 mb-4">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Position Applying For *
+                        {isInternshipMode ? "Internship Track *" : "Position Applying For *"}
                       </label>
                       <select
                         name="position"
@@ -395,7 +439,7 @@ export default function DemoModal({
                         style={{ borderColor: errors.position ? "#ef4444" : undefined }}
                       >
                         <option value="" className="text-slate-500 bg-white">Select position…</option>
-                        {jobPositions.map((pos) => (
+                        {(isInternshipMode ? internshipPositions : jobPositions).map((pos) => (
                           <option key={pos} value={pos} className="text-slate-900 bg-white">
                             {pos}
                           </option>
