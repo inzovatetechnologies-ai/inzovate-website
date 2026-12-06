@@ -15,62 +15,93 @@ export default function FloatingContactButtons() {
         zIndex: 99999,
         display: "flex",
         alignItems: "center",
-        gap: "10px",
+        gap: "12px",
       }}
     >
-      <motion.a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          backgroundColor: "#25D366",
-          color: "#FFFFFF",
-          padding: "12px 18px",
-          borderRadius: "30px",
-          boxShadow: "0 10px 25px rgba(37, 211, 102, 0.45)",
-          textDecoration: "none",
-          fontWeight: 700,
-          fontSize: "13.5px",
-          border: "1.5px solid rgba(255, 255, 255, 0.3)",
-          cursor: "pointer",
+      {/* WhatsApp Button: Gentle float + subtle green pulse + hover scale */}
+      <motion.div
+        initial={{ scale: 0.85, opacity: 0, y: 16 }}
+        animate={{ scale: 1, opacity: 1, y: [0, -4, 0] }}
+        transition={{
+          opacity: { duration: 0.4 },
+          scale: { duration: 0.4 },
+          y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
         }}
-        aria-label="Chat on WhatsApp"
+        className="relative"
       >
-        <MessageCircle size={20} />
-        <span className="hidden sm:inline">WhatsApp Enquiry</span>
-      </motion.a>
+        <motion.span
+          aria-hidden="true"
+          animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0, 0.45] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0 rounded-full bg-[#25D366] pointer-events-none"
+        />
+        <motion.a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{
+            scale: 1.06,
+            boxShadow: "0 14px 32px rgba(37, 211, 102, 0.6)",
+          }}
+          whileTap={{ scale: 0.94 }}
+          style={{
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            backgroundColor: "#25D366",
+            color: "#FFFFFF",
+            padding: "12px 18px",
+            borderRadius: "30px",
+            boxShadow: "0 10px 25px rgba(37, 211, 102, 0.45)",
+            textDecoration: "none",
+            fontWeight: 700,
+            fontSize: "13.5px",
+            border: "1.5px solid rgba(255, 255, 255, 0.35)",
+            cursor: "pointer",
+            transition: "box-shadow 0.25s ease",
+          }}
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle size={20} />
+          <span className="hidden sm:inline">WhatsApp Enquiry</span>
+        </motion.a>
+      </motion.div>
 
-      <motion.a
-        href="tel:+919342008797"
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "44px",
-          height: "44px",
-          borderRadius: "50%",
-          backgroundColor: "#2563EB",
-          color: "#FFFFFF",
-          boxShadow: "0 8px 20px rgba(37, 99, 235, 0.4)",
-          textDecoration: "none",
-          border: "1.5px solid rgba(255, 255, 255, 0.2)",
+      {/* Phone Button: Subtle float + gentle blue pulse + icon movement on hover */}
+      <motion.div
+        initial={{ scale: 0.85, opacity: 0, y: 16 }}
+        animate={{ scale: 1, opacity: 1, y: [0, -4, 0] }}
+        transition={{
+          opacity: { duration: 0.45, delay: 0.1 },
+          scale: { duration: 0.45, delay: 0.1 },
+          y: { duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: 0.7 },
         }}
-        aria-label="Call Inzovate Operations"
-        title="Call +91 9342008797"
+        className="relative"
       >
-        <Phone size={18} />
-      </motion.a>
+        <motion.span
+          aria-hidden="true"
+          animate={{ scale: [1, 1.32, 1], opacity: [0.45, 0, 0.45] }}
+          transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+          className="absolute inset-0 rounded-full bg-[#2563EB] pointer-events-none"
+        />
+        <motion.a
+          href="tel:+919342008797"
+          whileHover={{
+            scale: 1.08,
+            boxShadow: "0 12px 28px rgba(37, 99, 235, 0.55)",
+          }}
+          whileTap={{ scale: 0.94 }}
+          className="group relative flex items-center justify-center w-[46px] h-[46px] rounded-full bg-[#2563EB] text-white shadow-[0_8px_20px_rgba(37,99,235,0.4)] border-[1.5px] border-white/25 transition-shadow duration-300"
+          aria-label="Call Inzovate Operations"
+          title="Call +91 9342008797"
+        >
+          <Phone
+            size={18}
+            className="transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110"
+          />
+        </motion.a>
+      </motion.div>
     </div>
   );
 }

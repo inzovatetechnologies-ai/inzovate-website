@@ -1,30 +1,28 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  Code2,
-  Cloud,
-  Bot,
-  Shield,
-  Layers,
-  Zap,
   ArrowRight,
-  Globe,
   Cpu,
   BarChart3,
   Lock,
-  Workflow,
-  CheckCircle2,
   Award,
   Users,
-  Rocket,
   Check,
+  Sparkles,
+  Layers,
+  Receipt,
+  Truck,
+  UserCheck,
+  Database,
+  ShieldCheck,
+  TrendingUp,
 } from "lucide-react";
 import DemoModal from "../components/DemoModal";
 import SEO from "../components/SEO";
 import HomePricingPromoIcon from "../components/HomePricingPromoIcon";
-import { InzovateFaviconIcon } from "../components/InzovateBrandIcon";
-import SculptureHero from "@/components/ui/liquid-sculpture-hero";
+import AnimatedTechBackground from "../components/AnimatedTechBackground";
+import Earth3DGlobe from "../components/Earth3DGlobe";
 import Skiper39 from "@/components/ui/skiper39";
 import {
   FlaticonCloudComputing,
@@ -37,114 +35,275 @@ import {
   FlaticonEnterpriseSuite,
 } from "../components/FlaticonIcons";
 
-function FadeIn({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "140px 0px 50px 0px" });
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: inView ? 1 : 0,
-        transform: inView ? "none" : "translateY(12px)",
-        transition: `opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) ${delay * 0.35}s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) ${delay * 0.35}s`,
-      }}
-      className={className}
-    >
-      {children}
-    </div>
-  );
-}
+const FLAGSHIP_PRODUCTS = [
+  {
+    id: "erp",
+    name: "Enterprise ERP",
+    shortName: "ERP Suite",
+    tagline: "Unified Financial, Inventory & Operations Command",
+    description:
+      "Unify finance, inventory, procurement, and sales dispatch in one real-time platform built for multi-branch enterprises and growing manufacturers.",
+    href: "/products/erp",
+    icon: Layers,
+    accent: "blue",
+    badge: "Core Operations",
+    highlights: [
+      "Automated General Ledger & Multi-Entity Finance",
+      "Real-Time Warehouse & Batch Inventory Tracking",
+      "End-to-End Procurement & Vendor Approval Flows",
+      "Role-Based Access & Audit-Ready Compliance",
+    ],
+    metrics: [
+      { label: "Operational Speed", value: "3.2x Faster" },
+      { label: "Data Accuracy", value: "99.9%" },
+    ],
+  },
+  {
+    id: "crm",
+    name: "Smart CRM",
+    shortName: "CRM Platform",
+    tagline: "Intelligent Pipeline, Lead Capture & Retention Engine",
+    description:
+      "Capture every enquiry, automate follow-ups, and close deals faster with industry-tailored CRM workflows and seamless Zoho / custom integrations.",
+    href: "/products/crm",
+    icon: Users,
+    accent: "indigo",
+    badge: "Revenue Growth",
+    highlights: [
+      "Omnichannel Lead Capture & Smart Auto-Assignment",
+      "Visual Sales Pipelines with Automated Follow-Ups",
+      "360° Customer Interaction & Quote History",
+      "Custom Industry Workflows & WhatsApp / Email Sync",
+    ],
+    metrics: [
+      { label: "Lead Conversion", value: "+42% Lift" },
+      { label: "Response Time", value: "< 5 Mins" },
+    ],
+  },
+  {
+    id: "hrm",
+    name: "HRM & Payroll",
+    shortName: "HRM Engine",
+    tagline: "Automated Attendance, Payroll & Employee Lifecycle",
+    description:
+      "Simplify workforce management from biometric attendance and leave approvals to statutory PF/ESI payroll runs and performance appraisals.",
+    href: "/products/hrm",
+    icon: UserCheck,
+    accent: "emerald",
+    badge: "People Ops",
+    highlights: [
+      "Biometric & Geo-Fenced Attendance Sync",
+      "One-Click Payroll with PF, ESI & TDS Compliance",
+      "Employee Self-Service Portal & Payslip Downloads",
+      "KPI Tracking & Structured Appraisal Cycles",
+    ],
+    metrics: [
+      { label: "Payroll Processing", value: "10x Faster" },
+      { label: "Compliance", value: "100% Statutory" },
+    ],
+  },
+  {
+    id: "billing",
+    name: "GST Billing & Invoicing",
+    shortName: "Billing Suite",
+    tagline: "Fast GST Invoicing, E-Way Bills & Payment Reconciliation",
+    description:
+      "Generate GST-compliant invoices, automate recurring subscriptions, collect online payments, and export CA-ready tax reports effortlessly.",
+    href: "/products/billing",
+    icon: Receipt,
+    accent: "amber",
+    badge: "Finance & Tax",
+    highlights: [
+      "Instant GST Invoices, E-Invoicing & E-Way Bills",
+      "Automated Recurring Billing & Payment Reminders",
+      "Integrated UPI, Card & NetBanking Payment Links",
+      "GSTR-1 / GSTR-3B Ready Reconciliation Reports",
+    ],
+    metrics: [
+      { label: "Invoice Generation", value: "< 3 Secs" },
+      { label: "Tax Readiness", value: "100% GST" },
+    ],
+  },
+  {
+    id: "scm",
+    name: "Supply Chain (SCM)",
+    shortName: "SCM Platform",
+    tagline: "End-to-End Logistics, Vendor Portal & Demand Forecasting",
+    description:
+      "Gain complete visibility across suppliers, fleet dispatch, quality inspections, and AI-assisted demand forecasting to eliminate stockouts.",
+    href: "/products/scm",
+    icon: Truck,
+    accent: "cyan",
+    badge: "Logistics & Supply",
+    highlights: [
+      "Self-Service Supplier Portal & PO Tracking",
+      "Live Fleet Dispatch & Route Optimization",
+      "Quality Audit Checklists & Rejection Analytics",
+      "Smart Reorder Alerts & Demand Forecasting",
+    ],
+    metrics: [
+      { label: "Stockout Reduction", value: "-38% Drop" },
+      { label: "On-Time Dispatch", value: "98.5%" },
+    ],
+  },
+  {
+    id: "bi",
+    name: "Business Intelligence",
+    shortName: "BI & Analytics",
+    tagline: "Executive Dashboards & Real-Time Decision Intelligence",
+    description:
+      "Turn fragmented spreadsheets and database silos into live interactive executive dashboards with automated KPI alerts and forecasting.",
+    href: "/products/bi",
+    icon: BarChart3,
+    accent: "violet",
+    badge: "Analytics",
+    highlights: [
+      "Live Cross-Department Executive KPI Dashboards",
+      "Automated Scheduled PDF & Email Reports",
+      "Drill-Down Revenue, Margin & Cost Analytics",
+      "Seamless Connectors for ERP, CRM & SQL Databases",
+    ],
+    metrics: [
+      { label: "Reporting Time", value: "Real-Time" },
+      { label: "Visibility", value: "360° Unified" },
+    ],
+  },
+] as const;
+
+const ACCENT_MAP: Record<
+  string,
+  {
+    pill: string;
+    iconBg: string;
+    btn: string;
+    border: string;
+    checkBg: string;
+    metricText: string;
+  }
+> = {
+  blue: {
+    pill: "bg-blue-50 text-blue-700 border-blue-200",
+    iconBg: "bg-blue-600 text-white shadow-blue-500/25",
+    btn: "bg-blue-600 hover:bg-blue-700 text-white",
+    border: "border-blue-200/80",
+    checkBg: "bg-blue-50 text-blue-600 border-blue-200",
+    metricText: "text-blue-700",
+  },
+  indigo: {
+    pill: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    iconBg: "bg-indigo-600 text-white shadow-indigo-500/25",
+    btn: "bg-indigo-600 hover:bg-indigo-700 text-white",
+    border: "border-indigo-200/80",
+    checkBg: "bg-indigo-50 text-indigo-600 border-indigo-200",
+    metricText: "text-indigo-700",
+  },
+  emerald: {
+    pill: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    iconBg: "bg-emerald-600 text-white shadow-emerald-500/25",
+    btn: "bg-emerald-600 hover:bg-emerald-700 text-white",
+    border: "border-emerald-200/80",
+    checkBg: "bg-emerald-50 text-emerald-600 border-emerald-200",
+    metricText: "text-emerald-700",
+  },
+  amber: {
+    pill: "bg-amber-50 text-amber-800 border-amber-200",
+    iconBg: "bg-amber-600 text-white shadow-amber-500/25",
+    btn: "bg-amber-600 hover:bg-amber-700 text-white",
+    border: "border-amber-200/80",
+    checkBg: "bg-amber-50 text-amber-700 border-amber-200",
+    metricText: "text-amber-700",
+  },
+  cyan: {
+    pill: "bg-cyan-50 text-cyan-800 border-cyan-200",
+    iconBg: "bg-cyan-600 text-white shadow-cyan-500/25",
+    btn: "bg-cyan-600 hover:bg-cyan-700 text-white",
+    border: "border-cyan-200/80",
+    checkBg: "bg-cyan-50 text-cyan-700 border-cyan-200",
+    metricText: "text-cyan-700",
+  },
+  violet: {
+    pill: "bg-violet-50 text-violet-700 border-violet-200",
+    iconBg: "bg-violet-600 text-white shadow-violet-500/25",
+    btn: "bg-violet-600 hover:bg-violet-700 text-white",
+    border: "border-violet-200/80",
+    checkBg: "bg-violet-50 text-violet-600 border-violet-200",
+    metricText: "text-violet-700",
+  },
+};
+
+const HERO_SERVICE_CARDS = [
+  {
+    title: "AWS Cloud Services",
+    subtitle: "Cloud Architecture • Serverless • Security & Well-Architected",
+    href: "/services/aws-services",
+    Icon: FlaticonCloudComputing,
+    floatDelay: 0,
+    floatDuration: 4.5,
+  },
+  {
+    title: "Cloud & DevOps Infrastructure",
+    subtitle: "Multi-Region Setup • CI/CD Automation • 24/7 Monitoring",
+    href: "/services/devops",
+    Icon: FlaticonDevOps,
+    floatDelay: 0.6,
+    floatDuration: 5.0,
+  },
+  {
+    title: "Intelligent Automation & AI",
+    subtitle: "Custom AI Models • Workflow Automation • Smart Data",
+    href: "/services/ai-ml",
+    Icon: FlaticonAiBrain,
+    floatDelay: 1.2,
+    floatDuration: 4.8,
+  },
+  {
+    title: "Enterprise Digital Applications",
+    subtitle: "Modern Web Platforms • ERP & CRM • Scalable APIs",
+    href: "/services/enterprise-apps",
+    Icon: FlaticonEnterpriseApp,
+    floatDelay: 1.8,
+    floatDuration: 5.2,
+  },
+];
+
+const LINE_ONE_WORDS = ["Technology", "That", "Moves"];
+const LINE_TWO_WORDS = ["Business", "Forward."];
 
 export default function Home() {
   const [demoOpen, setDemoOpen] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
-  const [heroAnimated, setHeroAnimated] = useState(true);
-  const solutionsRef = useRef<HTMLElement>(null);
-  const [solutionsAnimated, setSolutionsAnimated] = useState(false);
-  const partnersRef = useRef<HTMLElement>(null);
-  const [partnersAnimated, setPartnersAnimated] = useState(false);
-  const careersRef = useRef<HTMLElement>(null);
-  const [careersAnimated, setCareersAnimated] = useState(false);
+  const [activeProductId, setActiveProductId] = useState<string>("erp");
+
   const valuesRef = useRef<HTMLDivElement>(null);
   const [valuesAnimated, setValuesAnimated] = useState(false);
+  const careersRef = useRef<HTMLElement>(null);
+  const [careersAnimated, setCareersAnimated] = useState(false);
+
+  const activeProduct =
+    FLAGSHIP_PRODUCTS.find((p) => p.id === activeProductId) || FLAGSHIP_PRODUCTS[0];
+  const activeAccent = ACCENT_MAP[activeProduct.accent] || ACCENT_MAP.blue;
+  const ActiveProductIcon = activeProduct.icon;
 
   useEffect(() => {
-    const heroObserverOptions: IntersectionObserverInit = {
-      threshold: 0.01,
-    };
-
     const scrollObserverOptions: IntersectionObserverInit = {
-      threshold: 0.01,
-      rootMargin: "160px 0px 60px 0px",
+      threshold: 0.05,
+      rootMargin: "120px 0px 40px 0px",
     };
 
-    // Ebix-style Hero IntersectionObserver
-    const heroObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setHeroAnimated(true);
-      }
-    }, heroObserverOptions);
-
-    if (heroRef.current) {
-      heroObserver.observe(heroRef.current);
-    }
-
-    // Ebix-style Solutions Ecosystem (flipbox-section) IntersectionObserver
-    const solutionsObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setSolutionsAnimated(true);
-      }
-    }, scrollObserverOptions);
-
-    if (solutionsRef.current) {
-      solutionsObserver.observe(solutionsRef.current);
-    }
-
-    // Ebix-style Partnerships (homewhatweboxbg / whatareyou-animate) IntersectionObserver
-    const partnersObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPartnersAnimated(true);
-      }
-    }, scrollObserverOptions);
-
-    if (partnersRef.current) {
-      partnersObserver.observe(partnersRef.current);
-    }
-
-    // Ebix-style Careers / Image Hover Box IntersectionObserver
     const careersObserver = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setCareersAnimated(true);
       }
     }, scrollObserverOptions);
+    if (careersRef.current) careersObserver.observe(careersRef.current);
 
-    if (careersRef.current) {
-      careersObserver.observe(careersRef.current);
-    }
-
-    // Ebix-style Values & Principles (services-section) IntersectionObserver
     const valuesObserver = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setValuesAnimated(true);
       }
     }, scrollObserverOptions);
-
-    if (valuesRef.current) {
-      valuesObserver.observe(valuesRef.current);
-    }
+    if (valuesRef.current) valuesObserver.observe(valuesRef.current);
 
     return () => {
-      heroObserver.disconnect();
-      solutionsObserver.disconnect();
-      partnersObserver.disconnect();
       careersObserver.disconnect();
       valuesObserver.disconnect();
     };
@@ -155,252 +314,558 @@ export default function Home() {
       <SEO
         title="Inzovate Technologies | Enterprise Software, Cloud & AI Automation"
         description="Inzovate Technologies is a premier corporate software engineering and IT solutions firm specializing in custom enterprise applications, AWS cloud infrastructure, Zoho CRM automation, and digital transformation."
-        canonical="https://inzovate-technologies.com/"
+        canonicalUrl="https://inzovate-technologies.com/"
         keywordString="Inzovate Technologies, Enterprise Software Development, AWS Cloud Consulting, Zoho CRM Partner, AI Automation, Custom Web Applications, IT Services Tamil Nadu, Enterprise Architecture"
         pageType="website"
       />
 
       {/* ══════════════════════════════════════════════════════════════
-          SECTION A — PREMIUM HERO (First Desktop Viewport)
-          Inspired by Zoho's clarity & Ebix's corporate structure
+          SECTION A — FUTURISTIC 3D EARTH HERO
       ══════════════════════════════════════════════════════════════ */}
-      <section
-        ref={heroRef}
-        className={`homepagenewbannerbg relative min-h-[calc(100vh-80px)] flex items-center justify-center py-12 lg:py-16 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden home-banner-animate ${heroAnimated ? "animate" : ""}`}
-      >
-        {/* Interactive Liquid Sculpture Hero Background: Unlagged, instant 60fps load */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-auto">
-          <SculptureHero
-            showNav={false}
-            showCredit={false}
-            showCtas={false}
-            backdropText=""
-            eyebrow=""
-            headline=""
-            body=""
-            hint=""
-            primaryCta={null}
-            secondaryCta={null}
-            background="transparent"
-            darkBackground="transparent"
-            height="100%"
-            sculptureScale={1.22}
-            mobileSculptureScale={0.95}
-            sculptureX={-8}
-            sculptureY={0}
-            interactive={true}
-            ambient={true}
-            ambientIntensity={0.5}
-            speed={1.0}
-            particleDensity={0.4}
-            liquid={0.8}
-            strength={0.9}
-            radius={200}
-            loadFonts={false}
-            headingFont="var(--font-heading)"
-            bodyFont="var(--font-sans)"
-            className="w-full h-full"
-          />
-        </div>
+      <section className="relative min-h-[calc(100vh-80px)] flex items-center justify-center pt-10 pb-20 lg:py-16 bg-gradient-to-b from-[#eef6ff] via-[#f6faff] to-white overflow-hidden">
+        {/* Animated Tech Background: Grid, Particles, Light Rays & Data Streams */}
+        <AnimatedTechBackground />
 
-        {/* Directional Soft Light Scrim: Guarantees 100% crisp typography contrast while preserving dynamic particles */}
-        <div className="absolute inset-0 pointer-events-none z-1 bg-gradient-to-r from-white/95 via-white/80 sm:via-white/65 via-45% to-white/10 sm:to-transparent" />
+        <div className="relative max-w-[1440px] mx-auto px-6 lg:px-10 w-full z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+            {/* Left Column: Animated Heading, Lead, Buttons & Strategic Alliances */}
+            <div className="lg:col-span-5 space-y-5 relative z-20">
+              {/* Eyebrow Pill */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-blue-200/90 shadow-xs"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700 font-mono">
+                  Innovative. Scalable. Future-Ready.
+                </span>
+              </motion.div>
 
-        {/* Subtle Ambient Background Mesh */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-40 z-1"
-          style={{
-            backgroundImage:
-              "radial-gradient(#2563EB 0.75px, transparent 0.75px), radial-gradient(#2563EB 0.75px, #F8FAFC 0.75px)",
-            backgroundSize: "32px 32px",
-            backgroundPosition: "0 0, 16px 16px",
-            opacity: 0.04,
-          }}
-        />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-100/30 rounded-full blur-3xl pointer-events-none z-1" />
-
-        <div className="relative max-w-[1440px] mx-auto px-6 lg:px-12 w-full z-10 pointer-events-none">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Left Column: Clear Value Proposition with High Contrast */}
-            <div className="lg:col-span-7 space-y-6">
-              
-
-              {/* Main Headline */}
+              {/* Main Headline with Staggered Word Entrance & Gradient Reveal */}
               <h1
-                className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-slate-950 tracking-tight leading-[1.1] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] fade-left"
+                className="text-4xl sm:text-5xl lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.08]"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                Technology That Moves{" "}
-                <span className="text-blue-700">Business Forward.</span>
+                <span className="block text-slate-950">
+                  {LINE_ONE_WORDS.map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.24,
+                        delay: 0.03 + idx * 0.04,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="inline-block mr-[0.26em]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </span>
+
+                <span className="block mt-1">
+                  {LINE_TWO_WORDS.map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                      }}
+                      transition={{
+                        opacity: { duration: 0.26, delay: 0.14 + idx * 0.05 },
+                        y: { duration: 0.26, delay: 0.14 + idx * 0.05, ease: [0.16, 1, 0.3, 1] },
+                        backgroundPosition: { duration: 5, repeat: Infinity, ease: "linear" },
+                      }}
+                      className="inline-block mr-[0.26em] bg-gradient-to-r from-blue-700 via-sky-500 to-blue-700 bg-[length:200%_auto] bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(37,99,235,0.18)]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </span>
               </h1>
 
               {/* Supporting Lead */}
-              <p className="text-base sm:text-lg text-slate-800 leading-relaxed max-w-xl font-medium fade-left delay-1">
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl font-medium"
+              >
                 Inzovate Technologies helps businesses build, modernize, and scale through intelligent software, cloud solutions, automation, and enterprise technology.
-              </p>
+              </motion.p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2 pointer-events-auto fade-left delay-2">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <span>Explore Our Solutions</span>
-                  <ArrowRight size={16} />
-                </Link>
-
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-slate-700 bg-white border border-slate-200/90 hover:border-blue-400 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <span>Talk to Our Team</span>
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setDemoOpen(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-slate-700 bg-white border border-slate-200/90 hover:border-blue-400 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  <span>Request a Demo →</span>
-                </button>
-              </div>
-
-              {/* Trust Badge Bar */}
-              <div className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-4 text-xs text-slate-500 pointer-events-auto fade-left delay-3">
-                <span className="font-semibold text-slate-400 uppercase tracking-wider text-[11px]">
-                  Strategic Alliances:
-                </span>
-                
-                {/* AWS Alliance Pill */}
-                <Link
-                  to="/services/aws-services"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-amber-400 shadow-2xs transition-all group"
-                >
-                  <img src="/aws-logo.png" alt="AWS" className="h-4 w-auto object-contain" />
-                  <span className="font-bold text-slate-700 group-hover:text-amber-700">Technology Partner</span>
-                </Link>
-
-                {/* Zoho Alliance Pill */}
-                <Link
-                  to="/strategic-partnerships"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-rose-400 shadow-2xs transition-all group"
-                >
-                  <img src="/zoho-logo-nav.png" alt="Zoho" className="h-3.5 w-auto object-contain" />
-                  <span className="font-bold text-slate-700 group-hover:text-rose-700">Official Partner</span>
-                </Link>
-              </div>
-
-            </div>
-
-            {/* Right Column: Refined Connected Enterprise Architecture Visual */}
-            <div className="lg:col-span-5 pointer-events-auto fade-right delay-1">
-              <div className="relative rounded-2xl border border-slate-200/70 bg-white/35 backdrop-blur-[6px] p-5 sm:p-6 shadow-[0_8px_30px_rgba(15,23,42,0.03)] space-y-3">
-                
-                {/* Layer 1: AWS Cloud Services */}
-                <Link
-                  to="/services/aws-services"
-                  className="group flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/60 bg-white/40 hover:bg-white/75 hover:border-slate-300 hover:shadow-xs transition-all block text-left"
-                >
-                  <div className="w-9 h-9 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all text-blue-600 group-hover:text-black">
-                    <FlaticonCloudComputing size={22} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      AWS Cloud Services
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      Cloud Architecture • Serverless • Security &amp; Well-Architected
-                    </p>
-                  </div>
-                </Link>
-
-                {/* Layer 2: DevOps & Cloud Infrastructure */}
-                <div className="group flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/60 bg-white/40 hover:bg-white/75 hover:border-slate-300 hover:shadow-xs transition-all">
-                  <div className="w-9 h-9 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all text-blue-600 group-hover:text-black">
-                    <FlaticonDevOps size={22} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Cloud &amp; DevOps Infrastructure
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      Multi-Region Setup • CI/CD Automation • 24/7 Monitoring
-                    </p>
-                  </div>
-                </div>
-
-                {/* Layer 3: Intelligent Automation */}
-                <div className="group flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/60 bg-white/40 hover:bg-white/75 hover:border-slate-300 hover:shadow-xs transition-all">
-                  <div className="w-9 h-9 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all text-blue-600 group-hover:text-black">
-                    <FlaticonAiBrain size={22} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Intelligent Automation &amp; AI
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      Custom AI Models • Workflow Automation • Smart Data
-                    </p>
-                  </div>
-                </div>
-
-                {/* Layer 4: Core Digital Engineering */}
-                <div className="group flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/60 bg-white/40 hover:bg-white/75 hover:border-slate-300 hover:shadow-xs transition-all">
-                  <div className="w-9 h-9 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all text-blue-600 group-hover:text-black">
-                    <FlaticonEnterpriseApp size={22} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                      Enterprise Digital Applications
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      Modern Web Platforms • ERP &amp; CRM • Scalable APIs
-                    </p>
-                  </div>
-                </div>
-
-                {/* Architecture Bottom Highlight */}
-                <div className="pt-2 text-center">
+              {/* Action Buttons with Shine, Glow, Hover Lift & Arrow Motion */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-wrap items-center gap-3.5 pt-1"
+              >
+                {/* Primary CTA */}
+                <motion.div whileHover={{ y: -3, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     to="/services"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors group"
+                    className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-600 shadow-[0_10px_25px_-5px_rgba(37,99,235,0.45)] hover:shadow-[0_14px_30px_-5px_rgba(37,99,235,0.65)] transition-shadow duration-300"
                   >
-                    <span>Explore All Capabilities</span>
-                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    <span className="relative z-10">Explore Our Solutions</span>
+                    <ArrowRight
+                      size={16}
+                      className="relative z-10 transition-transform duration-200 group-hover:translate-x-1.5"
+                    />
+                    <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
                   </Link>
-                </div>
+                </motion.div>
 
+                {/* Talk to Our Team */}
+                <motion.div whileHover={{ y: -3, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/contact"
+                    className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-slate-800 bg-white/95 border border-slate-200/90 hover:border-blue-400 hover:text-blue-700 shadow-xs hover:shadow-[0_10px_24px_rgba(37,99,235,0.16)] transition-all duration-200"
+                  >
+                    <span className="relative z-10">Talk to Our Team</span>
+                    <ArrowRight
+                      size={15}
+                      className="relative z-10 text-slate-400 group-hover:text-blue-600 transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </Link>
+                </motion.div>
+
+                {/* Request a Demo */}
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => setDemoOpen(true)}
+                  className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm text-slate-800 bg-white/95 border border-slate-200/90 hover:border-blue-400 hover:text-blue-700 shadow-xs hover:shadow-[0_10px_24px_rgba(37,99,235,0.16)] transition-all duration-200 cursor-pointer"
+                >
+                  <Sparkles size={15} className="text-blue-600 transition-transform duration-300 group-hover:rotate-12" />
+                  <span>Request a Demo</span>
+                  <ArrowRight
+                    size={15}
+                    className="text-blue-600 transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </motion.button>
+              </motion.div>
+
+              {/* Strategic Alliances Bar */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: 0.28 }}
+                className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-3.5 text-xs text-slate-500"
+              >
+                <span className="font-semibold text-slate-500 uppercase tracking-wider text-[11px]">
+                  Strategic Alliances:
+                </span>
+
+                {/* AWS Alliance Pill */}
+                <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+                  <Link
+                    to="/services/aws-services"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-[0_6px_18px_rgba(37,99,235,0.16)] transition-all group"
+                  >
+                    <img
+                      src="/aws-logo.png"
+                      alt="AWS"
+                      className="h-4 w-auto object-contain transition-all duration-200 group-hover:brightness-110"
+                    />
+                    <span className="font-bold text-slate-700 group-hover:text-blue-700 transition-colors">
+                      Technology Partner
+                    </span>
+                  </Link>
+                </motion.div>
+
+                {/* Zoho Alliance Pill */}
+                <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+                  <Link
+                    to="/strategic-partnerships"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-[0_6px_18px_rgba(37,99,235,0.16)] transition-all group"
+                  >
+                    <img
+                      src="/zoho-logo-nav.png"
+                      alt="Zoho"
+                      className="h-3.5 w-auto object-contain transition-all duration-200 group-hover:brightness-110"
+                    />
+                    <span className="font-bold text-slate-700 group-hover:text-blue-700 transition-colors">
+                      Official Partner
+                    </span>
+                  </Link>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Center Column: Dedicated Unobstructed 3D Rotating Earth Spotlight */}
+            <div className="lg:col-span-3 flex items-center justify-center relative z-10 pointer-events-none">
+              <div className="w-[340px] h-[340px] sm:w-[420px] sm:h-[420px] lg:w-[440px] lg:h-[440px] xl:w-[500px] xl:h-[500px] lg:-mx-16 xl:-mx-20 flex items-center justify-center">
+                <Earth3DGlobe className="w-full h-full" />
               </div>
             </div>
 
+            {/* Right Column: 4 Independent Service Cards */}
+            <div className="lg:col-span-4 space-y-3 relative z-20">
+              {HERO_SERVICE_CARDS.map((card, idx) => {
+                const IconComp = card.Icon;
+                return (
+                  <motion.div
+                    key={card.title}
+                    initial={{ opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.2,
+                      delay: 0.04 + idx * 0.04,
+                      ease: "easeOut",
+                    }}
+                    whileHover={{ y: -4 }}
+                  >
+                    <Link
+                      to={card.href}
+                      className="group flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_10px_28px_rgba(15,23,42,0.06)] hover:border-blue-400/80 hover:shadow-[0_14px_34px_rgba(37,99,235,0.16)] transition-all duration-200 text-left"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 group-hover:bg-blue-600 group-hover:text-white group-hover:rotate-6 transition-all duration-200">
+                        <IconComp size={21} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                          {card.title}
+                        </h4>
+                        <p className="text-xs text-slate-500 truncate mt-0.5">
+                          {card.subtitle}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        size={16}
+                        className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1.5 transition-all duration-200 flex-shrink-0"
+                      />
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              {/* Bottom Capabilities Link */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.18, delay: 0.2 }}
+                className="pt-2 text-center"
+              >
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 border border-slate-200/80 text-xs font-bold text-blue-600 hover:text-blue-800 hover:border-blue-300 transition-all group"
+                >
+                  <span>Explore All Capabilities</span>
+                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom edge fade: smoothly merges the Hero background & liquid sculpture into pure white */}
-        <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 lg:h-44 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-1" />
+        {/* Bottom edge fade into pure white */}
+        <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-2" />
       </section>
 
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION B — ENTERPRISE IMPACT & TRUST METRICS STRIP
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="py-8 bg-white border-y border-slate-200/80">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              {
+                icon: Layers,
+                value: "6+ Suites",
+                label: "Enterprise Software Products",
+                color: "text-blue-600 bg-blue-50 border-blue-100",
+              },
+              {
+                icon: Database,
+                value: "15+ Services",
+                label: "Full-Cycle Cloud & Engineering",
+                color: "text-indigo-600 bg-indigo-50 border-indigo-100",
+              },
+              {
+                icon: ShieldCheck,
+                value: "99.9% SLA",
+                label: "Zero-Trust Cloud Availability",
+                color: "text-emerald-600 bg-emerald-50 border-emerald-100",
+              },
+              {
+                icon: TrendingUp,
+                value: "AWS & Zoho",
+                label: "Certified Global Partnerships",
+                color: "text-amber-600 bg-amber-50 border-amber-100",
+              },
+            ].map((stat, idx) => {
+              const IconComp = stat.icon;
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.24, delay: idx * 0.04 }}
+                  whileHover={{ y: -3 }}
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200/70 bg-slate-50/50 hover:bg-white hover:shadow-sm hover:border-blue-200 transition-all"
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center flex-shrink-0 ${stat.color}`}
+                  >
+                    <IconComp size={20} />
+                  </div>
+                  <div className="min-w-0">
+                    <div
+                      className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight"
+                      style={{ fontFamily: "var(--font-heading)" }}
+                    >
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-slate-500 font-medium truncate">
+                      {stat.label}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION C — INTERACTIVE FLAGSHIP PRODUCT SUITE
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="py-16 lg:py-22 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/50 border-b border-slate-200/80">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          >
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-700 font-mono mb-3">
+                Flagship Product Ecosystem
+              </span>
+              <h2
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Purpose-Built Software Suites for Modern Operations
+              </h2>
+            </div>
 
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors flex-shrink-0 group"
+            >
+              <span>Explore All Products</span>
+              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
+
+          {/* Interactive Product Selector & Preview */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+          >
+            {/* Left Tab Navigation */}
+            <div className="lg:col-span-4 flex flex-col gap-2.5">
+              {FLAGSHIP_PRODUCTS.map((product) => {
+                const IconComp = product.icon;
+                const isActive = product.id === activeProduct.id;
+                const accent = ACCENT_MAP[product.accent] || ACCENT_MAP.blue;
+
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    onClick={() => setActiveProductId(product.id)}
+                    className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 cursor-pointer ${
+                      isActive
+                        ? `bg-white ${accent.border} shadow-md ring-1 ring-blue-500/10`
+                        : "bg-white/60 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all shadow-xs ${
+                        isActive
+                          ? accent.iconBg
+                          : "bg-slate-100 text-slate-600 border border-slate-200/70"
+                      }`}
+                    >
+                      <IconComp size={19} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-sm font-bold truncate ${
+                            isActive ? "text-slate-950" : "text-slate-700"
+                          }`}
+                        >
+                          {product.name}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border hidden sm:inline-block ${
+                            isActive
+                              ? accent.pill
+                              : "bg-slate-100 text-slate-500 border-slate-200"
+                          }`}
+                        >
+                          {product.badge}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 truncate mt-0.5">
+                        {product.tagline}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Active Product Showcase Card */}
+            <div className="lg:col-span-8">
+              <motion.div
+                key={activeProduct.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="h-full rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_16px_40px_rgba(15,23,42,0.05)] flex flex-col justify-between relative overflow-hidden"
+              >
+                <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-50 rounded-full blur-3xl pointer-events-none opacity-80" />
+
+                <div className="relative z-10">
+                  {/* Top Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-md ${activeAccent.iconBg}`}
+                      >
+                        <ActiveProductIcon size={24} />
+                      </div>
+                      <div>
+                        <span
+                          className={`inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border mb-1 ${activeAccent.pill}`}
+                        >
+                          {activeProduct.badge}
+                        </span>
+                        <h3
+                          className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight"
+                          style={{ fontFamily: "var(--font-heading)" }}
+                        >
+                          {activeProduct.name}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Metrics */}
+                    <div className="flex items-center gap-3">
+                      {activeProduct.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-right"
+                        >
+                          <div className={`text-sm sm:text-base font-extrabold ${activeAccent.metricText}`}>
+                            {m.value}
+                          </div>
+                          <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+                            {m.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-7 max-w-2xl">
+                    {activeProduct.description}
+                  </p>
+
+                  {/* Capabilities Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+                    {activeProduct.highlights.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70"
+                      >
+                        <div
+                          className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5 ${activeAccent.checkBg}`}
+                        >
+                          <Check size={12} strokeWidth={2.5} />
+                        </div>
+                        <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Actions */}
+                <div className="relative z-10 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      to={activeProduct.href}
+                      className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm shadow-sm hover:-translate-y-0.5 transition-all group ${activeAccent.btn}`}
+                    >
+                      <span>Explore {activeProduct.shortName}</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => setDemoOpen(true)}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 transition-all cursor-pointer"
+                    >
+                      <span>Book Product Demo</span>
+                    </button>
+                  </div>
+
+                  <Link
+                    to="/pricing"
+                    className="text-xs font-bold text-slate-500 hover:text-blue-600 transition-colors"
+                  >
+                    View Transparent Pricing →
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION D — SOLUTIONS & TECHNOLOGY ECOSYSTEM
-          Consolidated technical foundation & platform discovery
       ══════════════════════════════════════════════════════════════ */}
-      <section
-        ref={solutionsRef}
-        className={`newmrhomebox flipbox-section py-16 lg:py-20 bg-white border-b border-slate-200/80 ${
-          solutionsAnimated ? "animate" : ""
-        }`}
-      >
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200/80">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
             {/* Left Narrative */}
-            <div className="lg:col-span-5 space-y-5 flipbox-fade-down">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-5 space-y-5"
+            >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-700 font-mono">
+                Technology Foundation
+              </span>
+
               <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight"
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight leading-tight"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 Engineered with Proven, Scalable Stacks
@@ -434,100 +899,105 @@ export default function Home() {
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Right Matrix: 4 Clean Stacks */}
+            {/* Right Matrix: 4 Staggered Stack Cards */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              
-              {/* Box 1 */}
-              <div className="p-5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all flipbox-fade-down flipbox-delay-1">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200/70 text-blue-700 flex items-center justify-center shadow-2xs">
-                    <FlaticonFrontendApps size={18} />
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900">Frontend &amp; Apps</h4>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {["React.js", "TypeScript", "Next.js", "Tailwind CSS", "Mobile SDKs"].map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Box 2 */}
-              <div className="p-5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-amber-300 hover:shadow-xs transition-all flipbox-fade-down flipbox-delay-2">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center shadow-2xs">
-                    <FlaticonCloudDevOps size={18} />
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900">Cloud &amp; DevOps</h4>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {["AWS", "Docker", "Kubernetes", "Serverless", "Terraform", "CI/CD"].map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Box 3 */}
-              <div className="p-5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-indigo-300 hover:shadow-xs transition-all flipbox-fade-down flipbox-delay-3">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-700 flex items-center justify-center shadow-2xs">
-                    <FlaticonBackendAi size={18} />
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900">Backend &amp; AI</h4>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {["Python", "Node.js", "PostgreSQL", "Redis", "OpenAI APIs", "PyTorch"].map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Box 4 */}
-              <div className="p-5 rounded-xl border border-slate-200/90 bg-slate-50/70 hover:bg-white hover:border-rose-300 hover:shadow-xs transition-all flipbox-fade-down flipbox-delay-4">
-                <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200/70 text-rose-700 flex items-center justify-center shadow-2xs">
-                    <FlaticonEnterpriseSuite size={18} />
-                  </div>
-                  <h4 className="text-sm font-bold text-slate-900">Enterprise Suites</h4>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {["Zoho CRM", "Zoho Books", "Zoho Creator", "Custom ERP", "HRM Engine"].map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded text-[11px] font-medium bg-white border border-slate-200 text-slate-700">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
+              {[
+                {
+                  title: "Frontend & Apps",
+                  subtitle: "Web & Cross-Platform UI",
+                  Icon: FlaticonFrontendApps,
+                  iconStyle: "bg-blue-50 border-blue-200/70 text-blue-700",
+                  hoverBorder: "hover:border-blue-300",
+                  tags: ["React.js", "TypeScript", "Next.js", "Tailwind CSS", "Mobile SDKs"],
+                },
+                {
+                  title: "Cloud & DevOps",
+                  subtitle: "Resilient Infrastructure",
+                  Icon: FlaticonCloudDevOps,
+                  iconStyle: "bg-amber-50 border-amber-200/70 text-amber-700",
+                  hoverBorder: "hover:border-amber-300",
+                  tags: ["AWS", "Docker", "Kubernetes", "Serverless", "Terraform", "CI/CD"],
+                },
+                {
+                  title: "Backend & AI",
+                  subtitle: "APIs & Intelligent Models",
+                  Icon: FlaticonBackendAi,
+                  iconStyle: "bg-indigo-50 border-indigo-200/70 text-indigo-700",
+                  hoverBorder: "hover:border-indigo-300",
+                  tags: ["Python", "Node.js", "PostgreSQL", "Redis", "OpenAI APIs", "PyTorch"],
+                },
+                {
+                  title: "Enterprise Suites",
+                  subtitle: "Business Process Systems",
+                  Icon: FlaticonEnterpriseSuite,
+                  iconStyle: "bg-rose-50 border-rose-200/70 text-rose-700",
+                  hoverBorder: "hover:border-rose-300",
+                  tags: ["Zoho CRM", "Zoho Books", "Zoho Creator", "Custom ERP", "HRM Engine"],
+                },
+              ].map((stack, idx) => {
+                const IconComp = stack.Icon;
+                return (
+                    <motion.div
+                      key={stack.title}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 0.24, delay: idx * 0.04 }}
+                      whileHover={{ y: -4 }}
+                    className={`p-6 rounded-2xl border border-slate-200/90 bg-slate-50/70 hover:bg-white ${stack.hoverBorder} hover:shadow-md transition-all`}
+                  >
+                    <div className="flex items-center gap-3 mb-4">
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center shadow-2xs ${stack.iconStyle}`}
+                      >
+                        <IconComp size={20} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900">{stack.title}</h4>
+                        <p className="text-[11px] text-slate-500">{stack.subtitle}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {stack.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-700"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
-
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════
-          SECTION E — STRATEGIC PARTNERSHIPS
-          Compact corporate alliance presentation
+          SECTION E — STRATEGIC PARTNERSHIPS (AWS & ZOHO)
       ══════════════════════════════════════════════════════════════ */}
       <section
-        ref={partnersRef}
-        className={`homewhatweboxbg whatareyou-animate py-14 lg:py-16 bg-[#F8FAFC] ${partnersAnimated ? 'animate' : ''}`}
+        className="py-16 lg:py-20 bg-[#F8FAFC]"
         style={{ userSelect: "none" }}
       >
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-          
-          <div className="fade-left flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9"
+          >
             <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-600 font-mono mb-3">
+                Global Alliances
+              </span>
               <h2
-                className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+                className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 Certified Global Platform Partnerships
@@ -536,80 +1006,109 @@ export default function Home() {
 
             <Link
               to="/strategic-partnerships"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors flex-shrink-0 group"
             >
               <span>Explore All Alliances</span>
-              <ArrowRight size={13} />
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </motion.div>
 
           {/* Two Balanced Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* AWS Partner Card */}
-            <div className="fade-right delay-1 p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-amber-300 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="h-10 px-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
-                    <img src="/aws-logo.png" alt="AWS" className="h-6 w-auto object-contain" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              whileHover={{ y: -4 }}
+              className="group p-7 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-blue-300 hover:shadow-[0_14px_34px_rgba(37,99,235,0.12)] transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-bl-full pointer-events-none opacity-70" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="h-11 px-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <img
+                      src="/aws-logo.png"
+                      alt="AWS"
+                      className="h-6 w-auto object-contain transition-all duration-200 group-hover:brightness-110"
+                    />
                   </div>
                   <span className="text-[10px] font-extrabold px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-800 font-mono">
                     Technology Partner
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 mb-1.5" style={{ fontFamily: "var(--font-heading)" }}>
+                <h3
+                  className="text-lg font-bold text-slate-900 mb-2"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
                   Amazon Web Services (AWS)
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                   Certified cloud consulting, enterprise DevOps migration, automated serverless infrastructure, and high-availability operations.
                 </p>
               </div>
 
-              <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+              <div className="relative z-10 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <Link
                   to="/services/aws-services"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 hover:text-amber-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900 group/link"
                 >
-                  <span>AWS Consulting Services →</span>
+                  <span>AWS Consulting Services</span>
+                  <ArrowRight size={13} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
                 <span className="text-[11px] text-slate-400 font-mono">Cloud Native</span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Zoho Partner Card */}
-            <div className="fade-right delay-2 p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-rose-300 hover:shadow-sm transition-all duration-200 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="h-10 px-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
-                    <img src="/zoho-logo-nav.png" alt="Zoho" className="h-5 w-auto object-contain" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              whileHover={{ y: -4 }}
+              className="group p-7 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-blue-300 hover:shadow-[0_14px_34px_rgba(37,99,235,0.12)] transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-rose-50 rounded-bl-full pointer-events-none opacity-70" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="h-11 px-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <img
+                      src="/zoho-logo-nav.png"
+                      alt="Zoho"
+                      className="h-5 w-auto object-contain transition-all duration-200 group-hover:brightness-110"
+                    />
                   </div>
                   <span className="text-[10px] font-extrabold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-800 font-mono">
                     Official Zoho Partner
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 mb-1.5" style={{ fontFamily: "var(--font-heading)" }}>
+                <h3
+                  className="text-lg font-bold text-slate-900 mb-2"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
                   Zoho Enterprise Ecosystem
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                   Full-lifecycle Zoho CRM deployment, automated financial pipelines with Zoho Books, and bespoke low-code Zoho Creator systems.
                 </p>
               </div>
 
-              <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between">
+              <div className="relative z-10 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <Link
                   to="/strategic-partnerships"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-rose-800 hover:text-rose-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-800 hover:text-rose-900 group/link"
                 >
-                  <span>Zoho Suite Solutions →</span>
+                  <span>Zoho Suite Solutions</span>
+                  <ArrowRight size={13} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
                 <span className="text-[11px] text-slate-400 font-mono">Enterprise Ready</span>
               </div>
-            </div>
-
+            </motion.div>
           </div>
-
         </div>
       </section>
 
@@ -617,8 +1116,6 @@ export default function Home() {
           SECTION F — CORE VALUES & PRINCIPLES (Zoho-Style Banner)
       ══════════════════════════════════════════════════════════════ */}
       <section className="zwc-section-values border-b border-slate-200/80 overflow-hidden">
-        
-        {/* Crowd Canvas Interactive Banner (Skiper39) */}
         <div className="zwc-banner-img-container relative h-[300px] sm:h-[400px] lg:h-[480px] w-full bg-gradient-to-b from-blue-50/40 via-slate-50/80 to-[#F8FAFC] overflow-hidden">
           <Skiper39
             src="/peeps-sprite.png"
@@ -626,24 +1123,19 @@ export default function Home() {
             rows={15}
             cols={7}
           />
-          {/* Subtle gradient overlay to blend into the card below */}
           <div className="absolute inset-x-0 bottom-0 h-48 sm:h-64 lg:h-80 bg-gradient-to-t from-[#F8FAFC] via-[#F8FAFC]/65 to-transparent pointer-events-none z-1" />
         </div>
 
-        {/* Zoho Floating Content Wrap Card */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
           <div
             ref={valuesRef}
             className={`content-wrap newmrhomebox services-section bottom-animated top-animated middle-animated ${valuesAnimated ? "animate" : ""}`}
           >
-            {/* Centered Heading with Divider Line */}
             <h2 className="zwc-title zwc-divider-line services-fade-down">
               The core values and principles that drive us
             </h2>
 
-            {/* 4 Core Value Boxes (2x2 Grid) */}
             <div className="zwc-box-wrap">
-              {/* 1. Long-term commitment */}
               <div className="zwc-box group services-fade-down services-delay-1">
                 <div className="zwc-icon bg-blue-50 border border-blue-200/70 text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
                   <Award size={24} />
@@ -654,18 +1146,16 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* 2. Customer-first philosophy */}
               <div className="zwc-box group services-fade-down services-delay-2">
                 <div className="zwc-icon bg-indigo-50 border border-indigo-200/70 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-200">
                   <Users size={24} />
                 </div>
                 <h3>Customer-first philosophy</h3>
                 <p>
-                  Client trust and tangible business outcomes form the foundation of our work. Regardless of your organization's scale, our dedicated enterprise engineering team partners closely with you to eliminate operational friction and accelerate growth.
+                  Client trust and tangible business outcomes form the foundation of our work. Regardless of your organization&apos;s scale, our dedicated enterprise engineering team partners closely with you to eliminate operational friction and accelerate growth.
                 </p>
               </div>
 
-              {/* 3. Privacy and security as a priority */}
               <div className="zwc-box group services-fade-down services-delay-3">
                 <div className="zwc-icon bg-emerald-50 border border-emerald-200/70 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-200">
                   <Lock size={24} />
@@ -676,7 +1166,6 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* 4. Focus on research and development */}
               <div className="zwc-box group services-fade-down services-delay-4">
                 <div className="zwc-icon bg-amber-50 border border-amber-200/70 text-amber-700 group-hover:bg-amber-600 group-hover:text-white transition-colors duration-200">
                   <Cpu size={24} />
@@ -688,7 +1177,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Bottom Centered Read Story CTA */}
             <div className="zwc-text-ct services-fade-down services-delay-4">
               <Link
                 to="/about"
@@ -700,18 +1188,14 @@ export default function Home() {
             </div>
           </div>
         </div>
-
       </section>
-
-
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION H — FINAL CALL TO ACTION
-          Concise, high-impact closing before the existing Footer
       ══════════════════════════════════════════════════════════════ */}
       <section
         ref={careersRef}
-        className={`w-full p-0 bg-white text-center overflow-hidden careers-animate ${careersAnimated ? 'animate' : ''}`}
+        className={`w-full p-0 bg-white text-center overflow-hidden careers-animate ${careersAnimated ? "animate" : ""}`}
       >
         <div className="w-full p-0 m-0">
           <div className="col-md-12 w-full p-0 fade-left careers-delay-1">
@@ -724,8 +1208,8 @@ export default function Home() {
                 src="/careers-team.jpg"
                 onError={(e) => {
                   const target = e.currentTarget;
-                  if (!target.src.includes('cta-banner')) {
-                    target.src = '/assets/cta-banner-4k.jpg';
+                  if (!target.src.includes("cta-banner")) {
+                    target.src = "/assets/cta-banner-4k.jpg";
                   }
                 }}
               />
@@ -745,16 +1229,16 @@ export default function Home() {
                 <div className="fade-left careers-delay-3 flex flex-wrap items-center justify-center gap-4">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group"
                   >
                     <span>Talk to Our Team</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <button
                     type="button"
                     onClick={() => setDemoOpen(true)}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                   >
                     <span>Request a Demo</span>
                   </button>
@@ -765,7 +1249,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Interactive Demo Inquiry Modal */}
       <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
       <HomePricingPromoIcon />
     </main>
