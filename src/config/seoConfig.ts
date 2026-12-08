@@ -64,8 +64,8 @@ export const SEO_CONFIG = {
       city: "Coimbatore",
       region: "Tamil Nadu",
       country: "India",
-      address: "GRAND BRENTON, Bus Stop, 281, Avinashi Rd, next to Varadharaja Mills, Periyar Nagar, Coimbatore, Tamil Nadu 641004",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Brenton,+GRAND+BRENTON,+Bus+Stop,+281,+Avinashi+Rd,+next+to+Varadharaja+Mills,+Periyar+Nagar,+Coimbatore,+Tamil+Nadu+641004",
+      address: "GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore South, Coimbatore, Tamil Nadu 641028",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=GRAND+BRENTON+TECH+PARK,+Peelamedu+Main+Road,+Coimbatore+South,+Coimbatore,+Tamil+Nadu+641028",
       isHQ: false,
     },
     tiruchengode: {

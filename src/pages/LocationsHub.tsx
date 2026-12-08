@@ -6,7 +6,7 @@ import SEO from "../components/SEO";
 import { LOCATION_DATA } from "../data/locationData";
 
 export default function LocationsHub() {
-  const targetSlugs = ["bhavani", "tiruchengode", "salem"];
+  const targetSlugs = ["bhavani", "coimbatore", "tiruchengode", "salem"];
   const locationsList = targetSlugs
     .map((slug) => LOCATION_DATA[slug])
     .filter(Boolean);

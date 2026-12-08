@@ -263,10 +263,10 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
     metaTitle: "IT & Software Company in Coimbatore | Inzovate Technologies",
     metaDescription: "Inzovate Technologies provides custom software development, web applications, AWS cloud consulting, and UI/UX design for businesses in Coimbatore.",
     h1Title: "IT & Enterprise Software Company in Coimbatore",
-    intro: "Operating from Avinashi Road in Coimbatore, Inzovate Technologies delivers enterprise-grade software development, AWS cloud infrastructure, mobile application engineering, and digital consulting to businesses in Coimbatore.",
-    address: "GRAND BRENTON, Bus Stop, 281, Avinashi Rd, next to Varadharaja Mills, Periyar Nagar, Coimbatore, Tamil Nadu 641004",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Brenton,+GRAND+BRENTON,+Bus+Stop,+281,+Avinashi+Rd,+next+to+Varadharaja+Mills,+Periyar+Nagar,+Coimbatore,+Tamil+Nadu+641004",
-    serviceAreas: ["Avinashi Road", "Peelamedu", "TIDEL Park Region", "Gandhipuram", "Saravanampatti", "R.S. Puram"],
+    intro: "Operating from GRAND BRENTON TECH PARK on Peelamedu Main Road in Coimbatore, Inzovate Technologies delivers enterprise-grade software development, AWS cloud infrastructure, mobile application engineering, and digital consulting to businesses in Coimbatore.",
+    address: "GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore South, Coimbatore, Tamil Nadu 641028",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=GRAND+BRENTON+TECH+PARK,+Peelamedu+Main+Road,+Coimbatore+South,+Coimbatore,+Tamil+Nadu+641028",
+    serviceAreas: ["Peelamedu", "Avinashi Road", "Coimbatore South", "TIDEL Park Region", "Gandhipuram", "Saravanampatti"],
     localServices: [
       {
         title: "Enterprise Software Development in Coimbatore",
@@ -290,7 +290,7 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
       },
     ],
     whyChooseUs: [
-      "Regional office located on Avinashi Road, Coimbatore.",
+      "Regional office located at GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore.",
       "Proven delivery experience with enterprise software and complex cloud architectures.",
       "Certified expertise in AWS Cloud and Zoho Enterprise integrations.",
       "Agile engineering practices, dedicated project management, and transparent code quality.",
@@ -298,7 +298,7 @@ export const LOCATION_DATA: Record<string, LocationDetailItem> = {
     faqs: [
       {
         question: "Where is Inzovate's office located in Coimbatore?",
-        answer: "Our office is located at Grand Brenton, 281 Avinashi Road (next to Varadharaja Mills), Periyar Nagar, Coimbatore, Tamil Nadu 641004.",
+        answer: "Our office is located at GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore South, Coimbatore, Tamil Nadu 641028.",
       },
       {
         question: "What software services does Inzovate offer to Coimbatore companies?",

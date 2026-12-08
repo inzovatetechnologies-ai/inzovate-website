@@ -154,7 +154,7 @@ const LOCATIONS = [
     title: 'Software Development Company in Coimbatore | Inzovate Technologies',
     heading: 'Software & Web Development Company in Coimbatore',
     description: 'Inzovate Technologies delivers enterprise software development, React web applications, AWS cloud infrastructure, and AI automation for companies in Coimbatore.',
-    address: 'GRAND BRENTON, Bus Stop, 281, Avinashi Rd, next to Varadharaja Mills, Periyar Nagar, Coimbatore, Tamil Nadu 641004'
+    address: 'GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore South, Coimbatore, Tamil Nadu 641028'
   },
   {
     slug: 'salem',

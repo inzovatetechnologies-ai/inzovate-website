@@ -65,9 +65,9 @@ const locations = [
   },
   {
     city: "Coimbatore",
-    desc: "Regional operations",
+    desc: "Grand Brenton Tech Park, Peelamedu",
     tag: "Tamil Nadu, India",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Grand+Brenton,+GRAND+BRENTON,+Bus+Stop,+281,+Avinashi+Rd,+next+to+Varadharaja+Mills,+Periyar+Nagar,+Coimbatore,+Tamil+Nadu+641004",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=GRAND+BRENTON+TECH+PARK,+Peelamedu+Main+Road,+Coimbatore+South,+Coimbatore,+Tamil+Nadu+641028",
   },
   {
     city: "Tiruchengode • Namakkal • Komarapalayam",
