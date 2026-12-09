@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import DemoModal from "../components/DemoModal";
 import SEO from "../components/SEO";
+import { downloadInternshipBrochurePDF } from "../utils/brochureGenerator";
 
 function FadeIn({
   children,
@@ -981,6 +982,13 @@ export default function Careers() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+              <button
+                type="button"
+                onClick={downloadInternshipBrochurePDF}
+                className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs sm:text-sm shadow-2xs transition-all cursor-pointer flex items-center gap-2"
+              >
+                <span>Download Brochure (PDF)</span>
+              </button>
               <Link
                 to="/verify-certificate"
                 className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm shadow-2xs transition-all flex items-center gap-2"

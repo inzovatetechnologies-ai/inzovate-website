@@ -22,6 +22,7 @@ import DemoModal from "../components/DemoModal";
 import SEO from "../components/SEO";
 import HomePricingPromoIcon from "../components/HomePricingPromoIcon";
 import HomeGrowthSections from "../components/HomeGrowthSections";
+import HomeTrustExtras from "../components/HomeTrustExtras";
 import AnimatedTechBackground from "../components/AnimatedTechBackground";
 import Earth3DGlobe from "../components/Earth3DGlobe";
 import Skiper39 from "@/components/ui/skiper39";
@@ -1117,6 +1118,7 @@ export default function Home() {
           SECTION E.1 – E.3 — CASE STUDIES, ESTIMATOR & FAQs
       ══════════════════════════════════════════════════════════════ */}
       <HomeGrowthSections onOpenDemo={() => setDemoOpen(true)} />
+      <HomeTrustExtras />
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION F — CORE VALUES & PRINCIPLES (Zoho-Style Banner)

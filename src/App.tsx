@@ -3,6 +3,7 @@ import { useEffect, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingContactButtons from "./components/FloatingContactButtons";
+import InzovateChatAssistant from "./components/InzovateChatAssistant";
 import EbixScrollAnimator from "./components/EbixScrollAnimator";
 import Home from "./pages/Home";
 
@@ -282,6 +283,7 @@ function Layout() {
       </main>
       <Footer />
       <FloatingContactButtons />
+      <InzovateChatAssistant />
     </div>
   );
 }
