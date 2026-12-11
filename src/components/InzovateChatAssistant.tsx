@@ -1,7 +1,68 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, X, Send, ArrowRight } from "lucide-react";
+import { X, Send, ArrowRight } from "lucide-react";
+
+function InzovateBotIcon({ size = 30 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Top AI Sparkle Antenna */}
+      <path
+        d="M20 4V8.5"
+        stroke="#BAE6FD"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle cx="20" cy="3.5" r="2.2" fill="#67E8F9" />
+
+      {/* Cute Side Ear Nodes */}
+      <rect x="3" y="17" width="3.5" height="8" rx="1.75" fill="#93C5FD" />
+      <rect x="33.5" y="17" width="3.5" height="8" rx="1.75" fill="#93C5FD" />
+
+      {/* Sleek Bot Head Shell */}
+      <rect
+        x="6.5"
+        y="9.5"
+        width="27"
+        height="22"
+        rx="9.5"
+        fill="#FFFFFF"
+        fillOpacity="0.96"
+      />
+
+      {/* Dark Glass AI Visor */}
+      <rect x="10" y="14" width="20" height="12.5" rx="6" fill="#0F172A" />
+
+      {/* Glowing Cyan AI Eyes */}
+      <circle cx="15.5" cy="19.5" r="2.1" fill="#38BDF8" />
+      <circle cx="24.5" cy="19.5" r="2.1" fill="#38BDF8" />
+      <circle cx="16.1" cy="18.9" r="0.7" fill="#FFFFFF" />
+      <circle cx="25.1" cy="18.9" r="0.7" fill="#FFFFFF" />
+
+      {/* Friendly Glowing Smile */}
+      <path
+        d="M17.2 23C18.4 24.3 21.6 24.3 22.8 23"
+        stroke="#67E8F9"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+
+      {/* Bottom Speech Tail Accent */}
+      <path
+        d="M16.5 31.5L20 35.5L23.5 31.5H16.5Z"
+        fill="#FFFFFF"
+        fillOpacity="0.96"
+      />
+    </svg>
+  );
+}
 
 interface ChatMessage {
   id: number;
@@ -118,7 +179,7 @@ export default function InzovateChatAssistant() {
         right: "24px",
         zIndex: 99999,
       }}
-      className="font-sans"
+      className="font-sans flex flex-col items-end"
     >
       <AnimatePresence>
         {open && (
@@ -130,10 +191,10 @@ export default function InzovateChatAssistant() {
             className="mb-3 w-[320px] sm:w-[350px] rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3.5 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white px-4 py-3.5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
-                  <Bot size={18} />
+                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shadow-xs">
+                  <InzovateBotIcon size={24} />
                 </div>
                 <div>
                   <div className="text-xs font-extrabold tracking-wide">
@@ -226,18 +287,47 @@ export default function InzovateChatAssistant() {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.07 }}
-        whileTap={{ scale: 0.94 }}
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label="Open Inzovate Assistant"
-        title="Chat with Inzovate Assistant"
-        className="w-[54px] h-[54px] rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_10px_28px_rgba(37,99,235,0.45)] border-2 border-white/30 flex items-center justify-center cursor-pointer"
-      >
-        {open ? <X size={22} /> : <Bot size={24} />}
-      </motion.button>
+      {/* Premium Floating AI Chatbot Toggle Button */}
+      <div className="relative flex items-center justify-end group">
+        {/* Soft Pulse Ring when closed */}
+        {!open && (
+          <motion.span
+            aria-hidden="true"
+            animate={{ scale: [1, 1.24, 1], opacity: [0.45, 0, 0.45] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 pointer-events-none"
+          />
+        )}
+
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.08, y: -2 }}
+          whileTap={{ scale: 0.94 }}
+          animate={!open ? { y: [0, -3, 0] } : { y: 0 }}
+          transition={
+            !open
+              ? { y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" } }
+              : { duration: 0.2 }
+          }
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Open Inzovate Assistant"
+          title="Chat with Inzovate AI Assistant"
+          className="relative w-[60px] h-[60px] rounded-full text-white shadow-[0_12px_32px_rgba(37,99,235,0.48)] border-2 border-white/60 flex items-center justify-center cursor-pointer transition-shadow duration-300 hover:shadow-[0_16px_38px_rgba(6,182,212,0.55)]"
+          style={{
+            background: "linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #06b6d4 100%)",
+          }}
+        >
+          {/* Live Online Green Dot */}
+          {!open && (
+            <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white" />
+            </span>
+          )}
+
+          {open ? <X size={23} /> : <InzovateBotIcon size={34} />}
+        </motion.button>
+      </div>
     </div>
   );
 }
