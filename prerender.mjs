@@ -290,6 +290,32 @@ const PAGES = [
     ]
   },
   {
+    route: '/gst-billing-einvoicing-inventory-automation-guide',
+    title: 'GST Billing, E-Invoicing & Inventory Software Guide | Inzovate Technologies',
+    heading: 'GST Billing, E-Invoicing & Inventory Automation: Complete Guide for Manufacturing, Textile & Wholesale Businesses',
+    description: 'Streamline GST invoicing, E-Way bills, GSTR reconciliation, and multi-warehouse inventory with automated billing and ERP software by Inzovate Technologies.',
+    image: '/cta-banner-4k.jpg',
+    features: [
+      'One-Click GST Invoices, E-Invoicing & E-Way Bills',
+      'Real-Time Multi-Warehouse Inventory Tracking',
+      'GSTR-1 & GSTR-3B Automated Reconciliation',
+      'Integrated UPI & Payment Links'
+    ]
+  },
+  {
+    route: '/corporate-internships-industry-ready-training-tamil-nadu',
+    title: 'Corporate Internships & Live Project Training in Tamil Nadu | Inzovate Technologies',
+    heading: 'How Hands-On Corporate Internships Bridge the Tech Talent Gap for College Students',
+    description: "Discover how Inzovate Technologies' 21-track Corporate Internship & Academic Immersion Program prepares college students for real-world careers in Full-Stack, AWS Cloud, AI, HR & BDE.",
+    image: '/careers-team.jpg',
+    features: [
+      '21 Technical, HR & Business Internship Tracks',
+      '15-Day IPT, 1-Month, 3-Month & 6-Month Durations',
+      'Official Offer Letter & Verified Completion Certificate',
+      'Pre-Placement Offer (PPO) Pathways'
+    ]
+  },
+  {
     route: '/10-essential-crm-features-every-growing-business-needs-in-2026',
     title: '10 Essential CRM Features Every Growing Business Needs in 2026 | Inzovate',
     heading: '10 Essential CRM Features Every Growing Business Needs in 2026',
