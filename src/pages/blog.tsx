@@ -1798,7 +1798,7 @@ const posts: BlogPost[] = [
       "GST billing software India, e-invoicing software Tamil Nadu, inventory management software Erode, textile ERP software Bhavani, wholesale billing software Coimbatore, e-way bill automation, GSTR-1 GSTR-3B reconciliation software, custom ERP billing software, supply chain inventory tracking, automated invoicing software India, Inzovate Technologies billing suite",
     excerpt:
       "Discover how manufacturing, textile, and wholesale businesses across Tamil Nadu eliminate billing errors, automate E-Way bills & GSTR reports, and gain real-time warehouse stock control.",
-    image: "/cta-banner-4k.jpg",
+    image: "/gst-billing-inventory-2026.jpg",
     content: [
       {
         heading: null,
@@ -1870,88 +1870,6 @@ const posts: BlogPost[] = [
           "Inzovate Technologies": "/about",
           "personalized demo": "/contact",
           "Pricing Plans": "/pricing",
-        },
-      },
-    ],
-  },
-  {
-    id: "corporate-internships-industry-ready-training-tamil-nadu",
-    slug: "corporate-internships-industry-ready-training-tamil-nadu",
-    date: "December 11 2026",
-    title:
-      "How Hands-On Corporate Internships Bridge the Tech Talent Gap for College Students",
-    metaTitle:
-      "Corporate Internships & Live Project Training in Tamil Nadu | Inzovate",
-    metaDescription:
-      "Discover how Inzovate Technologies' 21-track Corporate Internship & Academic Immersion Program prepares college students for real-world careers in Full-Stack, AWS Cloud, AI, HR & BDE.",
-    metaKeywords:
-      "corporate internship in Tamil Nadu, software internship in Erode, IT internship Coimbatore, full stack internship Bhavani Tiruchengode, AWS cloud internship, AI ML internship for engineering students, in-plant training IPT Tamil Nadu, final year project internship, HR and BDE internship, Inzovate Technologies internships, verify internship certificate",
-    excerpt:
-      "Explore how structured corporate internships across Full-Stack, AWS Cloud, AI, UI/UX, HR, and Business Development help college students transition smoothly from campus to enterprise tech careers.",
-    image: "/careers-team.jpg",
-    content: [
-      {
-        heading: null,
-        text: "Every year, thousands of engineering, computer science, and management graduates enter the job market with strong academic scores—yet many struggle during technical interviews due to limited exposure to real production software.\n\nBridging this gap requires moving beyond textbook theory into real-world corporate engineering environments where students learn how live applications are built, deployed, tested, and scaled.",
-      },
-      {
-        heading: "1. Why Real-Time Industry Exposure Matters in 2026",
-        text: "Modern technology employers look for practical problem-solving ability rather than rote memorization:",
-        list: [
-          "Production Codebase Experience: Understanding Git workflows, TypeScript architecture, REST APIs, and clean component design.",
-          "Cloud & Deployment Literacy: Knowing how applications run on AWS infrastructure, Docker containers, and CI/CD pipelines.",
-          "Cross-Functional Collaboration: Learning how developers, UI/UX designers, QA testers, HR, and business teams ship products together.",
-          "Client-Ready Communication: Presenting work clearly, writing clean documentation, and meeting sprint milestones.",
-        ],
-      },
-      {
-        heading: "2. Explore 21 Technical, HR & Business Internship Tracks",
-        text: "At Inzovate Technologies, our Corporate Internship & Academic Immersion Program covers specialized tracks aligned with current enterprise demand:",
-        list: [
-          "Web & Full-Stack Tracks: Full-Stack Web (React/Node.js), Frontend UI, Backend & PostgreSQL, Python/Django/FastAPI, Java Spring Boot, and WordPress/E-Commerce.",
-          "Cloud, AI & Security Tracks: AWS Cloud & DevOps, AI/ML & LLM Automation, Cybersecurity & Ethical Hacking, Software Testing & QA.",
-          "Mobile, Data & Design Tracks: React Native/Flutter Mobile Apps, Data Analytics & Power BI, Embedded IoT, UI/UX Figma, Graphic & Motion Design.",
-          "Management & Corporate Tracks: HR & Talent Acquisition, Business Development Executive (BDE), Digital Marketing, Operations, and Corporate Finance/GST.",
-        ],
-        homeLinks: ["Corporate Internship & Academic Immersion Program"],
-        linkRoutes: {
-          "Corporate Internship & Academic Immersion Program": "/careers#internships",
-        },
-      },
-      {
-        heading: "3. Flexible Durations for Every Academic Milestone",
-        text: "Whether you need short-term industrial exposure or an end-to-end final year capstone project, structured timelines keep your academic schedule on track:",
-        table: {
-          headers: ["Duration", "Program Format", "Best Suited For"],
-          rows: [
-            ["15 Days", "In-Plant Training (IPT)", "2nd & 3rd Year College Semester Breaks"],
-            ["1 Month", "Focused Domain Internship", "Summer / Winter Academic Internships"],
-            ["3 Months", "Live Module Engineering", "Pre-Final Year Skill Acceleration"],
-            ["6 Months", "Final Year Project + Deployment", "Final Year Graduates & PPO Aspirants"],
-          ],
-        },
-      },
-      {
-        heading: "4. University-Compliant Certification & Pre-Placement Opportunities",
-        text: "Colleges, HODs, and Placement Cells require formal documentation and verifiable outcomes. Every selected intern receives:",
-        list: [
-          "Official Internship Offer Letter on company letterhead for university NOC approval.",
-          "Dedicated mentorship and structured sprint reviews from senior engineers and department leads.",
-          "Verified Completion Certificate searchable online through our Certificate Verification Portal.",
-          "Pre-Placement Offer (PPO) pathway into full-time engineering, HR, or BDE roles for top performers.",
-        ],
-        homeLinks: ["Certificate Verification Portal"],
-        linkRoutes: {
-          "Certificate Verification Portal": "/verify-certificate",
-        },
-      },
-      {
-        heading: "Ready to Start Your Corporate Internship Journey?",
-        text: "Explore all 21 Internship Tracks, download our Academic Brochure, and submit your application online today. Colleges seeking MoUs or campus drives can also connect directly with our academic desk.",
-        homeLinks: ["Explore All 21 Tracks", "Contact Academic Desk"],
-        linkRoutes: {
-          "Explore All 21 Tracks": "/careers#internships",
-          "Contact Academic Desk": "/contact",
         },
       },
     ],
@@ -2438,24 +2356,6 @@ export default function Blog() {
             question: "Does Inzovate provide customized GST billing and ERP for textile and regional businesses?",
             answer:
               "Yes. Inzovate Technologies customizes GST billing, ERP, and SCM modules specifically for textile mills, manufacturing plants, wholesalers, and logistics businesses across Tamil Nadu.",
-          },
-        ]
-      : activePost.id === "corporate-internships-industry-ready-training-tamil-nadu"
-      ? [
-          {
-            question: "Who is eligible to apply for Inzovate's Corporate Internship Program?",
-            answer:
-              "Engineering (B.E/B.Tech), Computer Science (BCA/MCA/B.Sc/M.Sc), and Management (BBA/MBA/B.Com) students as well as fresh graduates can apply across 21 Technical, HR, and BDE tracks.",
-          },
-          {
-            question: "What internship durations are available?",
-            answer:
-              "Students can choose 15-Day In-Plant Training (IPT), 1-Month, 3-Month, or 6-Month Final Year Project tracks.",
-          },
-          {
-            question: "Are the internship certificates verifiable by colleges and employers?",
-            answer:
-              "Yes. Every intern receives an official Offer Letter and Completion Certificate that can be verified online at inzovate-technologies.com/verify-certificate.",
           },
         ]
       : activePost.id === "crm-for-service-based-businesses"

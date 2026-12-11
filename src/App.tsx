@@ -214,7 +214,6 @@ function Layout() {
             <Route path="/crm-for-service-based-businesses" element={<Blog />} />
             <Route path="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" element={<Blog />} />
             <Route path="/gst-billing-einvoicing-inventory-automation-guide" element={<Blog />} />
-            <Route path="/corporate-internships-industry-ready-training-tamil-nadu" element={<Blog />} />
             <Route path="/crm-vs-erp-difference-which-does-your-business-need" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
             <Route path="/crm-vs-erp" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
             <Route path="/10-essential-crm-features-every-growing-business-needs-in-2026" element={<Blog />} />
