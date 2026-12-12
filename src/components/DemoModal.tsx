@@ -120,10 +120,26 @@ export default function DemoModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const allowedExtensions = /\.(pdf|doc|docx|png|jpe?g)$/i;
+    const allowedMimeTypes = new Set([
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "image/png",
+      "image/jpeg",
+    ]);
+
+    if (!allowedExtensions.test(file.name) || (file.type && !allowedMimeTypes.has(file.type))) {
+      setErrors((prev) => ({ ...prev, resumeUrl: "Allowed formats: PDF, DOC, DOCX, PNG, JPG" }));
+      return;
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       setErrors((prev) => ({ ...prev, resumeUrl: "File size must be under 10MB" }));
       return;
     }
+
+    const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
 
     const formatSize = (bytes: number) => {
       if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -135,11 +151,11 @@ export default function DemoModal({
       const base64 = reader.result as string;
       const formattedSize = formatSize(file.size);
       setResumeFile({
-        name: file.name,
+        name: safeFileName,
         size: formattedSize,
         base64: base64,
       });
-      setForm((f) => ({ ...f, resumeUrl: `${file.name} (${formattedSize})` }));
+      setForm((f) => ({ ...f, resumeUrl: `${safeFileName} (${formattedSize})` }));
     };
     reader.readAsDataURL(file);
   };

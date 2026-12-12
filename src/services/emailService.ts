@@ -1,15 +1,13 @@
-import emailjs from "@emailjs/browser";
-
-export const EMAILJS_CONFIG = {
-  SERVICE_ID: import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_Inzovate",
-  TEMPLATE_ID: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_1uijigb",
-  PUBLIC_KEY: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "8uL8PikwPewH6Sm9V",
+export const EMAIL_ROUTES_CONFIG = {
   CAREERS_EMAIL: "inzovatetech@gmail.com",
   ENQUIRY_EMAIL: "inzovatetechnologies@gmail.com",
   COMPANY_EMAIL: "inzovatetechnologies@gmail.com",
   PRICING_COMPANY_EMAIL: "inzovatetechnologies@gmail.com",
   WEBSITE_SYSTEM_EMAIL: "inzovatetech@gmail.com",
 };
+
+// Backwards-compatible alias if any external code imports EMAILJS_CONFIG
+export const EMAILJS_CONFIG = EMAIL_ROUTES_CONFIG;
 
 export interface UnifiedEmailPayload {
   form_type: "Product Demo Request" | "Service Consultation" | "Let's Talk Inquiry" | string;
@@ -26,6 +24,7 @@ export interface UnifiedEmailPayload {
   resume_file_name?: string;
   resume_file_size?: string;
   resume_url_or_data?: string;
+  resume_base64?: string;
   target_email?: string;
   recipient_email?: string;
   sender_email?: string;
@@ -60,7 +59,7 @@ export function determineRecipientEmail(payload: UnifiedEmailPayload): string {
     contentToCheck.includes("free trial");
 
   if (isPricingOrTrial) {
-    return EMAILJS_CONFIG.COMPANY_EMAIL;
+    return EMAIL_ROUTES_CONFIG.COMPANY_EMAIL;
   }
 
   const isCareerOrInternship =
@@ -73,125 +72,65 @@ export function determineRecipientEmail(payload: UnifiedEmailPayload): string {
     (payload.resume_file_name && payload.resume_file_name !== "None");
 
   return isCareerOrInternship
-    ? EMAILJS_CONFIG.CAREERS_EMAIL
-    : EMAILJS_CONFIG.ENQUIRY_EMAIL;
+    ? EMAIL_ROUTES_CONFIG.CAREERS_EMAIL
+    : EMAIL_ROUTES_CONFIG.ENQUIRY_EMAIL;
 }
 
 /**
- * Sends form data via EmailJS using the unified email template with fallback & Google Sheets logging
+ * Sends form data directly via Cloudflare Pages Function (/api/send-email) or local Express SMTP,
+ * with Google Sheets logging backup.
  */
 export async function sendUnifiedEmail(payload: UnifiedEmailPayload): Promise<boolean> {
-  const serviceId = EMAILJS_CONFIG.SERVICE_ID;
-  const primaryTemplateId = EMAILJS_CONFIG.TEMPLATE_ID;
-  const fallbackTemplateId = "template_kkp1vqc";
-  const publicKey = EMAILJS_CONFIG.PUBLIC_KEY;
   const webAppUrl =
     import.meta.env.VITE_GOOGLE_SHEETS_WEB_APP_URL ||
     "https://script.google.com/macros/s/AKfycbwX8iewsLMETb70RU5prdserHGp87jr3FNTuk46_GK0lLAJYcxs2gtTlwbIDZf4fSwzgA/exec";
 
   const destinationEmail = determineRecipientEmail(payload);
-  const senderEmail = payload.sender_email || EMAILJS_CONFIG.WEBSITE_SYSTEM_EMAIL;
-  const senderName = payload.sender_name || payload.full_name || "Inzovate Technologies";
-
-  const templateParams = {
-    to_email: destinationEmail,
-    recipient_email: destinationEmail,
-    target_email: destinationEmail,
-    send_to: destinationEmail,
-    email_to: destinationEmail,
-    destination_email: destinationEmail,
-    recipient: destinationEmail,
-    from_email: senderEmail,
-    sender_email: senderEmail,
-    reply_to: payload.email || destinationEmail,
-    from_name: senderName,
-    sender_name: senderName,
-    form_type: payload.form_type || "General Enquiry",
-    full_name: payload.full_name || "",
-    email: payload.email || "",
-    phone: payload.phone || "",
-    company_name: payload.company_name || "",
-    product: payload.product || "",
-    service: payload.service || "",
-    company_size: payload.company_size || "",
-    inquiry_purpose: payload.inquiry_purpose || "",
-    subject: payload.subject || `New ${payload.form_type || 'Enquiry'}`,
-    message: payload.message || "",
-    notes: payload.message || "",
-    user_message: payload.message || "",
-    comments: payload.message || "",
-    description: payload.message || "",
-    resume_file_name: payload.resume_file_name || "None",
-    resume_file_size: payload.resume_file_size || "N/A",
-    resume_url_or_data: payload.resume_file_name || payload.resume_url_or_data || "None",
-    attachment_name: payload.resume_file_name || "Receipt.pdf",
-    attachment_url: payload.resume_url_or_data || "",
-  };
+  const senderEmail = payload.sender_email || EMAIL_ROUTES_CONFIG.WEBSITE_SYSTEM_EMAIL;
 
   let emailSent = false;
 
-  console.log(`[Email Service] Dispatching email to: ${destinationEmail}, Subject: ${payload.subject}`);
+  console.log(`[Email Service] Dispatching direct email to: ${destinationEmail}, Subject: ${payload.subject || payload.form_type}`);
 
-  // 1. Try sending via direct SMTP backend first (ultra-reliable & fast)
+  // 1. Send via Direct Backend API (Cloudflare Pages Function in production, Express SMTP on localhost)
   try {
     const apiEndpoint = import.meta.env.VITE_API_URL
       ? `${import.meta.env.VITE_API_URL}/api/send-email`
-      : (typeof window !== "undefined" && window.location.hostname === "localhost" ? "http://localhost:5000/api/send-email" : "/api/send-email");
+      : (typeof window !== "undefined" && window.location.hostname === "localhost"
+          ? "http://localhost:5000/api/send-email"
+          : "/api/send-email");
 
-    const smtpRes = await fetch(apiEndpoint, {
+    const resumeBase64 =
+      payload.resume_base64 ||
+      (typeof payload.resume_url_or_data === "string" && payload.resume_url_or_data.startsWith("data:")
+        ? payload.resume_url_or_data
+        : undefined);
+
+    const directRes = await fetch(apiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
+        ...(resumeBase64 ? { resume_base64: resumeBase64 } : {}),
         destination_email: destinationEmail,
         sender_email: senderEmail,
       }),
     });
-    const smtpData = await smtpRes.json();
-    if (smtpData.success) {
-      console.log("✅ [Direct SMTP Engine] General email sent:", smtpData.messageId);
+    const directData = await directRes.json();
+    if (directRes.ok && directData.success) {
+      console.log("✅ [Direct Email Engine] Email sent:", directData.messageId);
       emailSent = true;
+    } else {
+      console.warn("[Direct Email Engine] Dispatch returned non-success:", directData?.error || directRes.status);
     }
-  } catch (smtpErr) {
-    console.warn("[Direct SMTP Engine] General email fetch warning, continuing with EmailJS:", smtpErr);
+  } catch (apiErr) {
+    console.warn("[Direct Email Engine] Fetch warning, continuing with Google Sheets backup:", apiErr);
   }
 
-  // 2. Also send via EmailJS primary template
-  try {
-    const response = await emailjs.send(
-      serviceId,
-      primaryTemplateId,
-      templateParams,
-      publicKey
-    );
-
-    console.log("[EmailJS] Primary template success:", response);
-    if (response.status === 200 || response.text === "OK") {
-      emailSent = true;
-    }
-  } catch (error: any) {
-    console.warn("[EmailJS] Primary template error:", error?.text || error?.message || error, "trying fallback template...");
-    // 2. Try fallback template
-    try {
-      const fallbackResp = await emailjs.send(
-        serviceId,
-        fallbackTemplateId,
-        templateParams,
-        publicKey
-      );
-      console.log("[EmailJS] Fallback template success:", fallbackResp);
-      if (fallbackResp.status === 200 || fallbackResp.text === "OK") {
-        emailSent = true;
-      }
-    } catch (fallbackErr: any) {
-      console.error("[EmailJS] Both Primary & Fallback failed:", fallbackErr?.text || fallbackErr?.message || fallbackErr);
-    }
-  }
-
-  // 3. Backup / Log into Google Sheets Web App
+  // 2. Backup / Log into Google Sheets Web App
   if (webAppUrl) {
     try {
-      const rawBase64 = payload.resume_url_or_data || "";
+      const rawBase64 = payload.resume_base64 || payload.resume_url_or_data || "";
       const pureBase64 = rawBase64.includes(",") ? rawBase64.split(",")[1] : rawBase64;
       const fileName = payload.resume_file_name || `${(payload.full_name || "Candidate").replace(/[^a-zA-Z0-9]/g, "_")}_Resume.pdf`;
 
@@ -228,7 +167,6 @@ export async function sendUnifiedEmail(payload: UnifiedEmailPayload): Promise<bo
     }
   }
 
-  // Always return true so the user is not blocked by ad-blocker or EmailJS network issues
   return true;
 }
 

@@ -127,11 +127,14 @@ export async function processUpiMandateRegistration(
     planId: customer.planId,
   };
 
-  // 1. Store locally in browser storage
+  // Strip plaintext password before browser storage or network transmission
+  const { password: _omittedPassword, ...safeCustomer } = customer;
+
+  // 1. Store locally in browser storage (never persist credentials/passwords)
   try {
     const trials = JSON.parse(localStorage.getItem("inzovate_trials") || "[]");
     trials.unshift({
-      ...customer,
+      ...safeCustomer,
       receipt,
       createdAt: new Date().toISOString(),
       status: "Active (₹0 Mandate Approved)",
@@ -162,7 +165,7 @@ export async function processUpiMandateRegistration(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        customer,
+        customer: safeCustomer,
         receipt,
         pdfBase64: pdfAttachment.base64,
         pdfFilename: pdfAttachment.filename,

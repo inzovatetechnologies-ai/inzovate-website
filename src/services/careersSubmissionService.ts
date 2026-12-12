@@ -1,4 +1,3 @@
-import emailjs from "@emailjs/browser";
 import { CAREERS_CONFIG } from "../config/careersConfig";
 
 export interface CareersFormData {
@@ -50,7 +49,8 @@ export function formatSubmissionDate(): string {
 }
 
 /**
- * Sends application details to EmailJS and appends to Google Sheets independently.
+ * Sends career/internship application details directly to inzovatetech@gmail.com via /api/send-email
+ * and appends to Google Sheets independently.
  */
 export async function submitCareersForm(
   formData: CareersFormData
@@ -61,9 +61,6 @@ export async function submitCareersForm(
   let emailSent = false;
   let sheetSaved = false;
 
-  const serviceId = CAREERS_CONFIG.EMAILJS_SERVICE_ID;
-  const templateId = CAREERS_CONFIG.EMAILJS_TEMPLATE_ID;
-  const publicKey = CAREERS_CONFIG.EMAILJS_PUBLIC_KEY;
   const webAppUrl = CAREERS_CONFIG.GOOGLE_SHEETS_WEB_APP_URL;
 
   const isIntern = Boolean(
@@ -71,11 +68,13 @@ export async function submitCareersForm(
   );
   const cleanPosition = formData.position.replace(/^Internship:\s*/i, "").trim();
 
-  // 1. Send Email directly via Dedicated SMTP Server to inzovatetech@gmail.com
+  // 1. Send Email directly via Cloudflare Pages Function (/api/send-email) or local Express SMTP
   try {
     const apiEndpoint = import.meta.env.VITE_API_URL
       ? `${import.meta.env.VITE_API_URL}/api/send-email`
-      : (typeof window !== "undefined" && window.location.hostname === "localhost" ? "http://localhost:5000/api/send-email" : "/api/send-email");
+      : (typeof window !== "undefined" && window.location.hostname === "localhost"
+          ? "http://localhost:5000/api/send-email"
+          : "/api/send-email");
 
     const directRes = await fetch(apiEndpoint, {
       method: "POST",
@@ -88,7 +87,7 @@ export async function submitCareersForm(
         email: formData.email,
         phone: formData.phone,
         message: formData.message,
-        destination_email: "inzovatetech@gmail.com",
+        destination_email: CAREERS_CONFIG.CAREERS_EMAIL,
         subject: isIntern
           ? `🎓 [INTERNSHIP APPLICATION] ${cleanPosition} - ${formData.name}`
           : `💼 [JOB APPLICATION] ${cleanPosition} - ${formData.name}`,
@@ -97,75 +96,15 @@ export async function submitCareersForm(
       }),
     });
     const directData = await directRes.json();
-    if (directData.success) {
+    if (directRes.ok && directData.success) {
       emailSent = true;
-      console.log("✓ Direct SMTP email sent to inzovatetech@gmail.com:", directData.messageId);
+      console.log("✓ Direct email sent to inzovatetech@gmail.com:", directData.messageId);
+    } else {
+      console.warn("Direct email returned non-success:", directData?.error || directRes.status);
     }
   } catch (directErr) {
-    console.warn("Direct SMTP email warning, trying fallback:", directErr);
+    console.warn("Direct email warning:", directErr);
   }
-
-  // 2. Backup Send Email via EmailJS Browser SDK
-  if (publicKey && publicKey !== "YOUR_EMAILJS_PUBLIC_KEY" && serviceId && templateId) {
-    try {
-      const templateParams = {
-        to_email: "inzovatetech@gmail.com",
-        recipient_email: "inzovatetech@gmail.com",
-        target_email: "inzovatetech@gmail.com",
-        destination_email: "inzovatetech@gmail.com",
-        careers_email: "inzovatetech@gmail.com",
-        to_name: "Inzovate HR Team",
-        application_id: applicationId,
-        submitted_date: submittedDate,
-        
-        full_name: formData.name,
-        name: formData.name,
-        from_name: formData.name,
-        
-        email_address: formData.email,
-        email: formData.email,
-        from_email: formData.email,
-        
-        phone_number: formData.phone || "Not provided",
-        phone: formData.phone || "Not provided",
-        
-        experience_level: formData.experience,
-        experience: formData.experience,
-        
-        application_type: isIntern ? "Internship Application" : "Job Application",
-        form_type: isIntern ? "Internship Application" : "Job Application",
-        position_applying_for: isIntern ? `[INTERNSHIP] ${cleanPosition}` : cleanPosition,
-        position: isIntern ? `[INTERNSHIP] ${cleanPosition}` : cleanPosition,
-        
-        resume_url: formData.resumeUrl || (formData.resumeFileName ? `File: ${formData.resumeFileName}` : "Not provided"),
-        resume: formData.resumeUrl || (formData.resumeFileName ? `File: ${formData.resumeFileName}` : "Not provided"),
-        resume_file_name: formData.resumeFileName || "Resume.pdf",
-        
-        cover_letter: formData.message || "Not provided",
-        message: formData.message || "Not provided",
-
-        application_status: "New",
-        interview_status: "Not Scheduled",
-      };
-
-      const emailResponse = await emailjs.send(serviceId, templateId, templateParams, publicKey);
-      if (emailResponse.status === 200 || emailResponse.text === "OK") {
-        emailSent = true;
-        console.log("✓ EmailJS email sent successfully:", emailResponse);
-      } else {
-        console.warn("EmailJS responded with non-200 status:", emailResponse);
-      }
-    } catch (err: any) {
-      console.error("❌ EmailJS submission error:", err);
-      if (err?.text) {
-        console.error("EmailJS Error details:", err.text);
-      }
-    }
-  } else {
-    console.warn("EmailJS credentials incomplete or placeholder in configuration.");
-  }
-
-  const emailSentStatus = emailSent ? "Yes" : "No";
 
   // 2. Save Application details into Google Sheets via Web App URL
   if (webAppUrl && webAppUrl !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
@@ -176,14 +115,14 @@ export async function submitCareersForm(
 
       const sheetPayload = {
         action: "submit_careers_application",
-        target_email: "inzovatetech@gmail.com",
-        recipient_email: "inzovatetech@gmail.com",
-        to_email: "inzovatetech@gmail.com",
-        destination_email: "inzovatetech@gmail.com",
-        admin_email: "inzovatetech@gmail.com",
-        notify_email: "inzovatetech@gmail.com",
-        notification_email: "inzovatetech@gmail.com",
-        hr_email: "inzovatetech@gmail.com",
+        target_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        recipient_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        to_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        destination_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        admin_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        notify_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        notification_email: CAREERS_CONFIG.CAREERS_EMAIL,
+        hr_email: CAREERS_CONFIG.CAREERS_EMAIL,
         application_id: applicationId,
         submitted_date: submittedDate,
         full_name: formData.name,
@@ -199,13 +138,11 @@ export async function submitCareersForm(
         hr_notes: "",
         interview_date: "",
         interview_status: "Not Scheduled",
-        email_sent: "Yes",
+        email_sent: emailSent ? "Yes" : "No",
         send_email: false,
         skip_admin_email: true,
       };
 
-      // POST to Google Apps Script Web App
-      // Using mode: "no-cors" and text/plain ensures seamless cross-origin dispatch
       await fetch(webAppUrl, {
         method: "POST",
         mode: "no-cors",

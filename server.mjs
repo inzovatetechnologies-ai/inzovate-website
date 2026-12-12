@@ -7,31 +7,184 @@ import { fileURLToPath } from "url";
 
 const __serverDir = path.dirname(fileURLToPath(import.meta.url));
 
+// Load .env variables cleanly if present without external dependency
+try {
+  const envPath = path.join(__serverDir, ".env");
+  if (fs.existsSync(envPath)) {
+    const rawEnv = fs.readFileSync(envPath, "utf8");
+    for (const line of rawEnv.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eqIdx = trimmed.indexOf("=");
+      if (eqIdx <= 0) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      let val = trimmed.slice(eqIdx + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (!(key in process.env)) {
+        process.env[key] = val;
+      }
+    }
+  }
+} catch (envErr) {
+  console.warn("Could not read local .env file:", envErr.message);
+}
+
 const app = express();
-const PORT = process.env.SMTP_PORT || 5000;
+app.disable("x-powered-by");
+const PORT = Number(process.env.SMTP_PORT) || 5000;
 
-app.use(cors());
-app.use(express.json({ limit: "50mb" }));
-app.use(express.urlencoded({ extended: true, limit: "50mb" }));
-
-// ── SMTP Transporters ────────────────────────────────────────────────────────
-// 1. Company SMTP Transporter (inzovatetechnologies@gmail.com)
-const companyTransporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: "inzovatetechnologies@gmail.com",
-    pass: "yyyugwljlzyzawxv",
-  },
+// Security headers for Express API responses
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
 });
 
-// 2. Website System SMTP Transporter (inzovatetech@gmail.com)
-const websiteTransporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: "inzovatetech@gmail.com",
-    pass: "njpveuobiiyklihe",
-  },
-});
+const ALLOWED_ORIGINS = new Set([
+  "https://inzovate-technologies.com",
+  "https://www.inzovate-technologies.com",
+  "http://localhost:3000",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
+]);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (
+        !origin ||
+        ALLOWED_ORIGINS.has(origin) ||
+        /^https:\/\/[a-z0-9-]+\.inzovate-website\.pages\.dev$/i.test(origin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error("Origin not allowed by CORS policy"));
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+
+app.use(express.json({ limit: "15mb" }));
+app.use(express.urlencoded({ extended: true, limit: "15mb" }));
+
+// ── Security Helpers, Rate Limiting & Authoritative Plan Catalog ─────────────
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 15;
+const rateLimitStore = new Map();
+
+function emailRateLimiter(req, res, next) {
+  const ip =
+    (typeof req.headers["cf-connecting-ip"] === "string" && req.headers["cf-connecting-ip"]) ||
+    (typeof req.headers["x-forwarded-for"] === "string" && req.headers["x-forwarded-for"].split(",")[0].trim()) ||
+    req.ip ||
+    "unknown";
+
+  const now = Date.now();
+  const entry = rateLimitStore.get(ip);
+  if (!entry || now > entry.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+  } else {
+    entry.count += 1;
+    if (entry.count > RATE_LIMIT_MAX_REQUESTS) {
+      return res.status(429).json({
+        success: false,
+        error: "Too many requests. Please try again in a few minutes.",
+      });
+    }
+  }
+
+  // Prevent unbounded map growth
+  if (rateLimitStore.size > 5000) {
+    for (const [k, v] of rateLimitStore.entries()) {
+      if (now > v.resetAt) rateLimitStore.delete(k);
+    }
+  }
+  return next();
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function stripCrlf(value, maxLen = 250) {
+  return String(value ?? "")
+    .replace(/[\r\n\0]+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function isValidEmail(email) {
+  if (typeof email !== "string") return false;
+  const trimmed = email.trim();
+  if (trimmed.length === 0 || trimmed.length > 254 || /[\r\n]/.test(trimmed)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+}
+
+const ALLOWED_ATTACHMENT_EXTS = new Set([".pdf", ".doc", ".docx", ".png", ".jpg", ".jpeg"]);
+const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+
+function sanitizeFilename(name, fallback = "Attachment.pdf") {
+  const base = path.basename(String(name || fallback)).replace(/[^a-zA-Z0-9._-]/g, "_");
+  const ext = path.extname(base).toLowerCase();
+  if (!ALLOWED_ATTACHMENT_EXTS.has(ext)) {
+    return fallback;
+  }
+  return base.slice(0, 120) || fallback;
+}
+
+const COMPANY_SMTP_USER = process.env.COMPANY_SMTP_USER || "inzovatetechnologies@gmail.com";
+const COMPANY_SMTP_PASS = process.env.COMPANY_SMTP_PASS || "";
+const SYSTEM_SMTP_USER = process.env.SYSTEM_SMTP_USER || "inzovatetech@gmail.com";
+const SYSTEM_SMTP_PASS = process.env.SYSTEM_SMTP_PASS || "";
+
+const ALLOWED_RECIPIENT_EMAILS = new Set([
+  COMPANY_SMTP_USER.toLowerCase(),
+  SYSTEM_SMTP_USER.toLowerCase(),
+  "inzovatetechnologies@gmail.com",
+  "inzovatetech@gmail.com",
+]);
+
+const PLAN_CATALOG = {
+  starter: { name: "Starter", monthlyPrice: 800, yearlyPrice: Math.round(800 * 12 * 0.8), trialDays: 30 },
+  professional: { name: "Professional", monthlyPrice: 1400, yearlyPrice: Math.round(1400 * 12 * 0.8), trialDays: 15 },
+  enterprise: { name: "Enterprise", monthlyPrice: 2400, yearlyPrice: Math.round(2400 * 12 * 0.8), trialDays: 7 },
+};
+
+// ── SMTP Transporters (Credentials loaded strictly from environment variables) ──
+const companyTransporter = COMPANY_SMTP_PASS
+  ? nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: COMPANY_SMTP_USER,
+        pass: COMPANY_SMTP_PASS,
+      },
+    })
+  : null;
+
+const websiteTransporter = SYSTEM_SMTP_PASS
+  ? nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: SYSTEM_SMTP_USER,
+        pass: SYSTEM_SMTP_PASS,
+      },
+    })
+  : null;
+
+if (!companyTransporter || !websiteTransporter) {
+  console.warn("⚠️ SMTP credentials not fully configured in environment variables (COMPANY_SMTP_PASS / SYSTEM_SMTP_PASS). Email dispatch endpoints will require .env configuration.");
+}
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {
@@ -171,50 +324,92 @@ app.get("/api/blogs/:slug", (req, res) => {
 });
 
 // ── Send Free Trial & Pricing Direct Emails Endpoint ─────────────────────────
-app.post("/api/send-trial-emails", async (req, res) => {
+app.post("/api/send-trial-emails", emailRateLimiter, async (req, res) => {
   try {
+    if (!companyTransporter && !websiteTransporter) {
+      return res.status(503).json({
+        success: false,
+        error: "Email service is not configured on the server.",
+      });
+    }
+
     const {
       customer,
       receipt,
       pdfBase64,
       pdfFilename,
-    } = req.body;
+    } = req.body || {};
 
-    if (!customer || !customer.email) {
-      return res.status(400).json({ success: false, error: "Customer details missing" });
+    if (!customer || typeof customer !== "object" || !isValidEmail(customer.email)) {
+      return res.status(400).json({ success: false, error: "Valid customer details are required." });
     }
 
-    const {
-      fullName,
-      email: customerEmail,
-      phone,
-      countryCode,
-      planName,
-      planPrice,
-      trialDays,
-    } = customer;
+    const rawPlanId = String(customer.planId || "professional").toLowerCase().trim();
+    const authoritativePlan = PLAN_CATALOG[rawPlanId];
+    if (!authoritativePlan) {
+      return res.status(400).json({ success: false, error: "Invalid subscription plan selected." });
+    }
 
-    const mandateId = receipt?.mandateId || `MND-${Date.now().toString(36).toUpperCase()}`;
-    const umrn = receipt?.umrn || `UMRN${Date.now().toString().slice(-8)}`;
-    const trialEndDate = receipt?.trialEndDate || "In 30 days";
-    const reminderDate = receipt?.reminderDate || "In 27 days";
-    const paymentMethod = receipt?.paymentMethod || "NPCI UPI AutoPay";
+    const requestedPrice = Number(customer.planPrice);
+    if (
+      customer.planPrice !== undefined &&
+      requestedPrice !== authoritativePlan.monthlyPrice &&
+      requestedPrice !== authoritativePlan.yearlyPrice
+    ) {
+      return res.status(400).json({ success: false, error: "Invalid plan pricing parameter." });
+    }
 
-    // Prepare PDF Attachment if provided
+    const fullName = stripCrlf(customer.fullName || "Customer", 120);
+    const customerEmail = stripCrlf(customer.email, 254);
+    const phone = stripCrlf(customer.phone || "Not provided", 30);
+    const countryCode = stripCrlf(customer.countryCode || "+91", 10);
+    const planName = authoritativePlan.name;
+    const planPrice =
+      requestedPrice === authoritativePlan.yearlyPrice
+        ? authoritativePlan.yearlyPrice
+        : authoritativePlan.monthlyPrice;
+    const trialDays = authoritativePlan.trialDays;
+
+    const mandateId = stripCrlf(receipt?.mandateId || `MND-${Date.now().toString(36).toUpperCase()}`, 64);
+    const umrn = stripCrlf(receipt?.umrn || `UMRN${Date.now().toString().slice(-8)}`, 64);
+    const trialEndDate = stripCrlf(receipt?.trialEndDate || `In ${trialDays} days`, 64);
+    const reminderDate = stripCrlf(receipt?.reminderDate || "Before renewal", 64);
+    const paymentMethod = stripCrlf(receipt?.paymentMethod || "NPCI UPI AutoPay", 80);
+
+    const safeFullName = escapeHtml(fullName);
+    const safeCustomerEmail = escapeHtml(customerEmail);
+    const safePhone = escapeHtml(`${countryCode} ${phone}`);
+    const safePlanName = escapeHtml(planName);
+    const safeTrialEndDate = escapeHtml(trialEndDate);
+    const safeReminderDate = escapeHtml(reminderDate);
+    const safeMandateId = escapeHtml(mandateId);
+    const safeUmrn = escapeHtml(umrn);
+    const safePaymentMethod = escapeHtml(paymentMethod);
+    const cleanPdfName = sanitizeFilename(
+      pdfFilename || `Inzovate_Receipt_${mandateId}.pdf`,
+      `Inzovate_Receipt_${mandateId}.pdf`
+    );
+    const finalPdfName = cleanPdfName.toLowerCase().endsWith(".pdf") ? cleanPdfName : `${cleanPdfName}.pdf`;
+    const safePdfFilename = escapeHtml(finalPdfName);
+    const formattedPrice = Number(planPrice).toLocaleString("en-IN");
+
+    // Prepare PDF Attachment if provided (bounded to 5MB)
     const attachments = [];
-    if (pdfBase64) {
+    if (typeof pdfBase64 === "string" && pdfBase64.length > 0) {
+      const cleanPdfBase64 = pdfBase64.includes(",") ? pdfBase64.split(",")[1] : pdfBase64;
+      const pdfBuf = Buffer.from(cleanPdfBase64, "base64");
+      if (pdfBuf.length > 5 * 1024 * 1024) {
+        return res.status(400).json({ success: false, error: "PDF attachment exceeds 5MB limit." });
+      }
       attachments.push({
-        filename: pdfFilename || `Inzovate_Receipt_${mandateId}.pdf`,
-        content: pdfBase64,
-        encoding: "base64",
+        filename: finalPdfName,
+        content: pdfBuf,
         contentType: "application/pdf",
       });
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // EMAIL 1: Company Mail -> Customer Mail (Confirmation & 24-hr Access & PDF)
-    // From: inzovatetechnologies@gmail.com
-    // To: customerEmail
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const customerPlainText = `
 Dear ${fullName},
@@ -226,7 +421,7 @@ SUBSCRIPTION SUMMARY:
 - Free Trial Period: ${trialDays} Days
 - Amount Charged Today: ₹0.00
 - First Renewal Date: ${trialEndDate}
-- Recurring Rate: ₹${Number(planPrice).toLocaleString("en-IN")}/user/month
+- Recurring Rate: ₹${formattedPrice}/user/month
 - Mandate Reference ID: ${mandateId}
 - NPCI UMRN: ${umrn}
 - Payment Method: ${paymentMethod}
@@ -237,7 +432,7 @@ Within 24 hours, our provisioning team will configure your dedicated workspace a
 RENEWAL REMINDER:
 An automated reminder notification will be dispatched 3 days prior to renewal on ${reminderDate}. You may modify or cancel your subscription at any time with zero penalty.
 
-Your official digital receipt (${pdfFilename || 'Receipt.pdf'}) is attached to this email.
+Your official digital receipt (${finalPdfName}) is attached to this email.
 
 If you have any questions or require custom onboarding support, please contact us at inzovatetechnologies@gmail.com or visit www.inzovate-technologies.com.
 
@@ -265,23 +460,23 @@ Tamil Nadu, India
           <tr>
             <td style="background-color: #0f172a; padding: 28px 24px; text-align: center;">
               <h1 style="margin: 0; color: #f8fafc; font-size: 22px; font-weight: 700; letter-spacing: 0.5px;">INZOVATE TECHNOLOGIES</h1>
-              <p style="margin: 4px 0 0 0; color: #94a3b8; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Enterprise Cloud CRM & Automation</p>
+              <p style="margin: 4px 0 0 0; color: #94a3b8; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Enterprise Cloud CRM &amp; Automation</p>
             </td>
           </tr>
 
           <!-- Body Content -->
           <tr>
             <td style="padding: 32px 28px;">
-              <h2 style="margin: 0 0 16px 0; color: #0f172a; font-size: 18px; font-weight: 600;">Welcome, ${fullName}</h2>
+              <h2 style="margin: 0 0 16px 0; color: #0f172a; font-size: 18px; font-weight: 600;">Welcome, ${safeFullName}</h2>
               <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #475569;">
-                Thank you for choosing Inzovate Technologies. Your registration for the <strong>${planName} Plan (${trialDays}-Day Free Trial)</strong> has been successfully authorized and confirmed.
+                Thank you for choosing Inzovate Technologies. Your registration for the <strong>${safePlanName} Plan (${trialDays}-Day Free Trial)</strong> has been successfully authorized and confirmed.
               </p>
 
               <!-- Access Guarantee Box -->
               <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 16px; margin-bottom: 24px;">
                 <h3 style="margin: 0 0 6px 0; color: #166534; font-size: 14px; font-weight: 600;">Dedicated Access Provisioning</h3>
                 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #15803d;">
-                  Our enterprise provisioning team is preparing your workspace. Within 24 hours, you will receive your admin login credentials and direct access to your ${planName} CRM suite.
+                  Our enterprise provisioning team is preparing your workspace. Within 24 hours, you will receive your admin login credentials and direct access to your ${safePlanName} CRM suite.
                 </p>
               </div>
 
@@ -294,15 +489,15 @@ Tamil Nadu, India
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Customer Name:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #0f172a; text-align: right;">${fullName}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #0f172a; text-align: right;">${safeFullName}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Customer Email:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">${customerEmail}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">${safeCustomerEmail}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Subscription Plan:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #0f172a; text-align: right;">${planName}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #0f172a; text-align: right;">${safePlanName}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Complimentary Trial:</td>
@@ -314,25 +509,25 @@ Tamil Nadu, India
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">First Renewal Date:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">${trialEndDate}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">${safeTrialEndDate}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Recurring Rate:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">₹${Number(planPrice).toLocaleString("en-IN")}/user/month</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #0f172a; text-align: right;">₹${formattedPrice}/user/month</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">Mandate ID:</td>
-                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 12px; font-family: monospace; color: #475569; text-align: right;">${mandateId}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 12px; font-family: monospace; color: #475569; text-align: right;">${safeMandateId}</td>
                 </tr>
                 <tr>
                   <td style="padding: 10px 16px; font-size: 13px; color: #64748b;">Payment Rail:</td>
-                  <td style="padding: 10px 16px; font-size: 13px; color: #0f172a; text-align: right;">${paymentMethod}</td>
+                  <td style="padding: 10px 16px; font-size: 13px; color: #0f172a; text-align: right;">${safePaymentMethod}</td>
                 </tr>
               </table>
 
               <!-- Notice -->
               <p style="margin: 0 0 20px 0; font-size: 12px; line-height: 1.5; color: #64748b;">
-                <strong>Renewal Reminder Notice:</strong> An automated reminder will be emailed to you 3 days prior to renewal (${reminderDate}). You may cancel or modify your subscription at any time without penalty.
+                <strong>Renewal Reminder Notice:</strong> An automated reminder will be emailed to you 3 days prior to renewal (${safeReminderDate}). You may cancel or modify your subscription at any time without penalty.
               </p>
 
               <p style="margin: 0 0 24px 0; font-size: 12px; line-height: 1.5; color: #64748b;">
@@ -356,24 +551,22 @@ Tamil Nadu, India
     `.trim();
 
     const customerMailOptions = {
-      from: `"Inzovate Technologies" <inzovatetechnologies@gmail.com>`,
+      from: `"Inzovate Technologies" <${COMPANY_SMTP_USER}>`,
       to: customerEmail,
-      replyTo: "inzovatetechnologies@gmail.com",
-      subject: `Welcome to Inzovate Technologies - ${planName} Plan Registration (${mandateId})`,
+      replyTo: COMPANY_SMTP_USER,
+      subject: stripCrlf(`Welcome to Inzovate Technologies - ${planName} Plan Registration (${mandateId})`, 180),
       text: customerPlainText,
       html: customerHtml,
       headers: {
         "X-Mailer": "Inzovate Mail Engine",
         "X-Priority": "3",
-        "List-Unsubscribe": "<mailto:inzovatetechnologies@gmail.com?subject=unsubscribe>",
+        "List-Unsubscribe": `<mailto:${COMPANY_SMTP_USER}?subject=unsubscribe>`,
       },
       attachments,
     };
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     // EMAIL 2: Company Mail -> Company Mail (Internal Notification & PDF)
-    // From: inzovatetechnologies@gmail.com
-    // To: inzovatetechnologies@gmail.com
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const companyPlainText = `
 NEW SUBSCRIPTION REGISTRATION
@@ -383,11 +576,11 @@ A new customer has completed trial registration on the website.
 CLIENT PROFILE:
 - Full Name: ${fullName}
 - Email: ${customerEmail}
-- Phone: ${countryCode || "+91"} ${phone}
+- Phone: ${countryCode} ${phone}
 - Selected Plan: ${planName} Plan
 - Trial Duration: ${trialDays} Days
 - First Renewal Date: ${trialEndDate}
-- Recurring Debit: ₹${Number(planPrice).toLocaleString("en-IN")}/month
+- Recurring Debit: ₹${formattedPrice}/month
 
 MANDATE DETAILS:
 - Mandate ID: ${mandateId}
@@ -427,25 +620,25 @@ Please create and dispatch the workspace credentials to ${customerEmail} within 
               
               <div style="background-color: #f8fafc; border-left: 4px solid #3b82f6; padding: 14px; margin-bottom: 20px; border-radius: 0 4px 4px 0;">
                 <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #1e293b;">Client Information</h3>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Name:</strong> ${fullName}</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Email:</strong> <a href="mailto:${customerEmail}" style="color: #2563eb;">${customerEmail}</a></p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Phone:</strong> ${countryCode || "+91"} ${phone}</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Plan:</strong> ${planName} (${trialDays} Days Complimentary)</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Renewal Date:</strong> ${trialEndDate}</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Monthly Debit:</strong> ₹${Number(planPrice).toLocaleString("en-IN")}/month</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Name:</strong> ${safeFullName}</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Email:</strong> <a href="mailto:${safeCustomerEmail}" style="color: #2563eb;">${safeCustomerEmail}</a></p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Phone:</strong> ${safePhone}</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Plan:</strong> ${safePlanName} (${trialDays} Days Complimentary)</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Renewal Date:</strong> ${safeTrialEndDate}</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Monthly Debit:</strong> ₹${formattedPrice}/month</p>
               </div>
 
               <div style="background-color: #f8fafc; border-left: 4px solid #10b981; padding: 14px; margin-bottom: 20px; border-radius: 0 4px 4px 0;">
-                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #1e293b;">Mandate & Receipt Info</h3>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Mandate ID:</strong> <code>${mandateId}</code></p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>UMRN:</strong> <code>${umrn}</code></p>
+                <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #1e293b;">Mandate &amp; Receipt Info</h3>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Mandate ID:</strong> <code>${safeMandateId}</code></p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>UMRN:</strong> <code>${safeUmrn}</code></p>
                 <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Amount Charged:</strong> ₹0.00</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Payment Rail:</strong> ${paymentMethod}</p>
-                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>PDF Attachment:</strong> ${pdfFilename || 'Receipt.pdf'}</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>Payment Rail:</strong> ${safePaymentMethod}</p>
+                <p style="margin: 3px 0; font-size: 13px; color: #334155;"><strong>PDF Attachment:</strong> ${safePdfFilename}</p>
               </div>
 
               <div style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 12px; font-size: 13px; color: #1e40af;">
-                <strong>Action Required:</strong> Please provision workspace credentials and dispatch them to <strong>${customerEmail}</strong> within 24 hours.
+                <strong>Action Required:</strong> Please provision workspace credentials and dispatch them to <strong>${safeCustomerEmail}</strong> within 24 hours.
               </div>
 
             </td>
@@ -459,10 +652,10 @@ Please create and dispatch the workspace credentials to ${customerEmail} within 
     `.trim();
 
     const companyMailOptions = {
-      from: `"Inzovate Web System" <inzovatetech@gmail.com>`,
-      to: "inzovatetechnologies@gmail.com",
+      from: `"Inzovate Web System" <${SYSTEM_SMTP_USER}>`,
+      to: COMPANY_SMTP_USER,
       replyTo: customerEmail,
-      subject: `New Subscription Registered: ${fullName} - ${planName} Plan (${mandateId})`,
+      subject: stripCrlf(`New Subscription Registered: ${fullName} - ${planName} Plan (${mandateId})`, 180),
       text: companyPlainText,
       html: companyHtml,
       headers: {
@@ -472,31 +665,47 @@ Please create and dispatch the workspace credentials to ${customerEmail} within 
       attachments,
     };
 
-    // 1. Customer Confirmation: Sent via companyTransporter (inzovatetechnologies@gmail.com)
+    // 1. Customer Confirmation: Sent via companyTransporter
     let customerResult = null;
-    try {
-      customerResult = await companyTransporter.sendMail(customerMailOptions);
-      console.log("✅ Customer confirmation email SENT via companyTransporter:", customerResult.messageId);
-    } catch (cErr) {
-      console.error("Customer email error:", cErr);
+    if (companyTransporter) {
+      try {
+        customerResult = await companyTransporter.sendMail(customerMailOptions);
+        console.log("✅ Customer confirmation email SENT via companyTransporter:", customerResult.messageId);
+      } catch (cErr) {
+        console.error("Customer email error:", cErr.message);
+      }
     }
 
-    // 2. Company Alert: Sent from inzovatetech@gmail.com to inzovatetechnologies@gmail.com via websiteTransporter
+    // 2. Company Alert: Sent via websiteTransporter (with companyTransporter fallback)
     let companyResult = null;
-    try {
-      companyResult = await websiteTransporter.sendMail(companyMailOptions);
-      console.log("✅ Company notification email SENT via websiteTransporter:", companyResult.messageId);
-    } catch (wErr) {
-      console.warn("websiteTransporter notification failed, trying companyTransporter fallback...", wErr);
+    if (websiteTransporter) {
+      try {
+        companyResult = await websiteTransporter.sendMail(companyMailOptions);
+        console.log("✅ Company notification email SENT via websiteTransporter:", companyResult.messageId);
+      } catch (wErr) {
+        console.warn("websiteTransporter notification failed, trying companyTransporter fallback...", wErr.message);
+        if (companyTransporter) {
+          try {
+            const fallbackOptions = {
+              ...companyMailOptions,
+              from: `"Inzovate Web System" <${COMPANY_SMTP_USER}>`,
+            };
+            companyResult = await companyTransporter.sendMail(fallbackOptions);
+            console.log("✅ Company notification email SENT via fallback companyTransporter:", companyResult.messageId);
+          } catch (fbErr) {
+            console.error("Company email fallback error:", fbErr.message);
+          }
+        }
+      }
+    } else if (companyTransporter) {
       try {
         const fallbackOptions = {
           ...companyMailOptions,
-          from: `"Inzovate Web System" <inzovatetechnologies@gmail.com>`,
+          from: `"Inzovate Web System" <${COMPANY_SMTP_USER}>`,
         };
         companyResult = await companyTransporter.sendMail(fallbackOptions);
-        console.log("✅ Company notification email SENT via fallback companyTransporter:", companyResult.messageId);
       } catch (fbErr) {
-        console.error("Company email fallback error:", fbErr);
+        console.error("Company email fallback error:", fbErr.message);
       }
     }
 
@@ -510,73 +719,133 @@ Please create and dispatch the workspace credentials to ${customerEmail} within 
     });
   } catch (err) {
     console.error("Error sending SMTP emails:", err);
-    return res.status(500).json({ success: false, error: err.message || "Failed to send SMTP emails" });
+    return res.status(500).json({ success: false, error: "Failed to process subscription emails." });
   }
 });
 
 // General contact form SMTP endpoint
-app.post("/api/send-email", async (req, res) => {
+app.post("/api/send-email", emailRateLimiter, async (req, res) => {
   try {
+    if (!websiteTransporter && !companyTransporter) {
+      return res.status(503).json({
+        success: false,
+        error: "Email service is not configured on the server.",
+      });
+    }
+
     const payload = req.body;
-    const senderName = payload.full_name || payload.sender_name || "Website Visitor";
-    const userEmail = payload.email || payload.reply_to || "inzovatetechnologies@gmail.com";
-    const subject = payload.subject || `Inquiry from ${senderName}: ${payload.form_type || 'General Lead'}`;
-    const messageContent = payload.message || payload.comments || payload.description || JSON.stringify(payload, null, 2);
+    if (!payload || typeof payload !== "object") {
+      return res.status(400).json({ success: false, error: "Invalid request payload." });
+    }
+
+    const senderName = stripCrlf(payload.full_name || payload.sender_name || "Website Visitor", 120);
+    const rawUserEmail = stripCrlf(payload.email || payload.reply_to || "", 254);
+    if (!isValidEmail(rawUserEmail)) {
+      return res.status(400).json({ success: false, error: "A valid sender email address is required." });
+    }
+
+    const requestedRecipient = stripCrlf(
+      payload.destination_email || payload.target_email || payload.recipient_email || payload.to_email || COMPANY_SMTP_USER,
+      254
+    ).toLowerCase();
+
+    if (!ALLOWED_RECIPIENT_EMAILS.has(requestedRecipient)) {
+      return res.status(400).json({ success: false, error: "Destination email is not authorized." });
+    }
+
+    const formType = stripCrlf(payload.form_type || "General Lead", 100);
+    const subject = stripCrlf(payload.subject || `Inquiry from ${senderName}: ${formType}`, 180);
+    const phone = stripCrlf(payload.phone || "Not provided", 40);
+    const companyName = stripCrlf(payload.company_name || "N/A", 120);
+    const productOrService = stripCrlf(payload.product || payload.service || "N/A", 160);
+    const messageContent = String(
+      payload.message || payload.comments || payload.description || "No message provided"
+    ).slice(0, 5000);
 
     const plainText = `
 New inquiry received from website:
 
-- Form Type: ${payload.form_type || 'General Inquiry'}
+- Form Type: ${formType}
 - Name: ${senderName}
-- Email: ${userEmail}
-- Phone: ${payload.phone || 'Not provided'}
-- Company: ${payload.company_name || 'N/A'}
-- Product/Service: ${payload.product || payload.service || 'N/A'}
+- Email: ${rawUserEmail}
+- Phone: ${phone}
+- Company: ${companyName}
+- Product/Service: ${productOrService}
 
 Message:
 ${messageContent}
     `.trim();
 
-    const targetRecipient = payload.destination_email || payload.target_email || payload.recipient_email || payload.to_email || "inzovatetechnologies@gmail.com";
+    const safeHtml = `
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #0f172a; background: #f8fafc; padding: 20px;">
+  <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px;">
+    <h2 style="margin: 0 0 16px 0; font-size: 18px; color: #0f172a;">${escapeHtml(formType)}</h2>
+    <p style="margin: 4px 0; font-size: 14px;"><strong>Name:</strong> ${escapeHtml(senderName)}</p>
+    <p style="margin: 4px 0; font-size: 14px;"><strong>Email:</strong> ${escapeHtml(rawUserEmail)}</p>
+    <p style="margin: 4px 0; font-size: 14px;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+    <p style="margin: 4px 0; font-size: 14px;"><strong>Company:</strong> ${escapeHtml(companyName)}</p>
+    <p style="margin: 4px 0 16px 0; font-size: 14px;"><strong>Product / Service:</strong> ${escapeHtml(productOrService)}</p>
+    <div style="background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; white-space: pre-wrap; font-size: 13px; color: #334155;">${escapeHtml(messageContent)}</div>
+  </div>
+</body>
+</html>
+    `.trim();
 
     const attachments = [];
-    if (payload.attachments && Array.isArray(payload.attachments)) {
-      attachments.push(...payload.attachments);
-    } else if (payload.resume_base64) {
+    if (Array.isArray(payload.attachments)) {
+      for (const att of payload.attachments.slice(0, 3)) {
+        if (!att || typeof att !== "object" || typeof att.content !== "string") continue;
+        const buf = Buffer.from(att.content, att.encoding === "base64" ? "base64" : "utf8");
+        if (buf.length > MAX_ATTACHMENT_BYTES) {
+          return res.status(400).json({ success: false, error: "Attachment exceeds 10MB limit." });
+        }
+        attachments.push({
+          filename: sanitizeFilename(att.filename, "Attachment.pdf"),
+          content: buf,
+        });
+      }
+    } else if (typeof payload.resume_base64 === "string" && payload.resume_base64.length > 0) {
       const cleanBase64 = payload.resume_base64.includes(",")
         ? payload.resume_base64.split(",")[1]
         : payload.resume_base64;
-      const fileName = payload.resume_file_name || "Resume.pdf";
+      const resumeBuf = Buffer.from(cleanBase64, "base64");
+      if (resumeBuf.length > MAX_ATTACHMENT_BYTES) {
+        return res.status(400).json({ success: false, error: "Resume attachment exceeds 10MB limit." });
+      }
       attachments.push({
-        filename: fileName,
-        content: Buffer.from(cleanBase64, "base64"),
+        filename: sanitizeFilename(payload.resume_file_name, "Resume.pdf"),
+        content: resumeBuf,
       });
     }
 
+    const activeTransporter = websiteTransporter || companyTransporter;
+    const fromEmail = websiteTransporter ? SYSTEM_SMTP_USER : COMPANY_SMTP_USER;
+
     const mailOptions = {
-      from: `"Inzovate Web System" <inzovatetech@gmail.com>`,
-      to: targetRecipient,
-      replyTo: userEmail,
-      subject: subject,
+      from: `"Inzovate Web System" <${fromEmail}>`,
+      to: requestedRecipient,
+      replyTo: rawUserEmail,
+      subject,
       text: plainText,
+      html: safeHtml,
       headers: {
         "X-Mailer": "Inzovate Mail Engine",
         "X-Priority": "3",
       },
     };
 
-    if (payload.html) {
-      mailOptions.html = payload.html;
-    }
     if (attachments.length > 0) {
       mailOptions.attachments = attachments;
     }
 
-    const info = await websiteTransporter.sendMail(mailOptions);
+    const info = await activeTransporter.sendMail(mailOptions);
     return res.json({ success: true, messageId: info.messageId });
   } catch (err) {
     console.error("General SMTP Error:", err);
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, error: "Failed to send inquiry email." });
   }
 });
 

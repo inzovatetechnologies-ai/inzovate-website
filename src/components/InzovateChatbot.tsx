@@ -182,12 +182,27 @@ export default function InzovateChatbot() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const allowedExtensions = /\.(pdf|doc|docx|png|jpe?g)$/i;
+    const allowedMimeTypes = new Set([
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "image/png",
+      "image/jpeg",
+    ]);
+
+    if (!allowedExtensions.test(file.name) || (file.type && !allowedMimeTypes.has(file.type))) {
+      setFormError("Allowed formats only: PDF, DOC, DOCX, PNG, JPG.");
+      return;
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       setFormError("File size exceeds 10MB limit. Please select a smaller file.");
       return;
     }
 
     setFormError("");
+    const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
 
     const formatSize = (bytes: number) => {
       if (bytes < 1024 * 1024) {
@@ -200,7 +215,7 @@ export default function InzovateChatbot() {
     reader.onload = () => {
       const base64 = reader.result as string;
       setResumeFile({
-        name: file.name,
+        name: safeFileName,
         size: formatSize(file.size),
         base64: base64,
         type: file.type,
