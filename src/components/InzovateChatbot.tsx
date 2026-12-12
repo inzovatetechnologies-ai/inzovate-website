@@ -779,24 +779,11 @@ export default function InzovateChatbot() {
       data.service.toLowerCase().includes("career") ||
       data.service.toLowerCase().includes("job") ||
       data.service.toLowerCase().includes("intern");
+    const isInternTrack = data.service.toLowerCase().includes("intern");
 
     const messagePayload = fileToUpload
       ? `${data.requirement}\n\n[ATTACHED RESUME]: ${fileToUpload.name} (${fileToUpload.size})`
       : data.requirement;
-
-    const success = await sendUnifiedEmail({
-      form_type: isCareerOrIntern ? "INZOVATE CANDIDATE APPLICATION" : "INZOVATE WEBSITE CHATBOT",
-      full_name: data.name,
-      phone: data.mobile,
-      email: data.email,
-      service: data.service,
-      message: messagePayload,
-      subject: `New Application/Enquiry (${data.service}) - Inzovate Technologies`,
-      inquiry_purpose: `Chatbot Submission: ${data.service}`,
-      resume_file_name: fileToUpload?.name || "None",
-      resume_file_size: fileToUpload?.size || "N/A",
-      resume_url_or_data: fileToUpload?.name ? `Attached: ${fileToUpload.name} (${fileToUpload.size})` : "None",
-    });
 
     if (isCareerOrIntern) {
       try {
@@ -808,16 +795,31 @@ export default function InzovateChatbot() {
           name: data.name,
           email: data.email,
           phone: data.mobile,
-          experience: data.service,
+          experience: isInternTrack ? "Internship Applicant" : "Job Applicant",
           position: data.service,
+          isInternship: isInternTrack,
           resumeUrl: resumeInfoStr,
           resumeBase64: fileToUpload?.base64 || "",
           resumeFileName: fileToUpload?.name || "",
           message: messagePayload,
         });
       } catch (err) {
-        console.error("Google Sheets dispatch error from Chatbot:", err);
+        console.error("Career / Internship dispatch error from Chatbot:", err);
       }
+    } else {
+      await sendUnifiedEmail({
+        form_type: "INZOVATE WEBSITE CHATBOT",
+        full_name: data.name,
+        phone: data.mobile,
+        email: data.email,
+        service: data.service,
+        message: messagePayload,
+        subject: `New Enquiry (${data.service}) - Inzovate Technologies`,
+        inquiry_purpose: `Chatbot Submission: ${data.service}`,
+        resume_file_name: fileToUpload?.name || "None",
+        resume_file_size: fileToUpload?.size || "N/A",
+        resume_url_or_data: fileToUpload?.name ? `Attached: ${fileToUpload.name} (${fileToUpload.size})` : "None",
+      });
     }
 
     setIsSubmitting(false);

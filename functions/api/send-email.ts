@@ -3,7 +3,7 @@ import {
   COMPANY_EMAIL,
   MAX_ATTACHMENT_BYTES,
   buildCorsHeaders,
-  escapeHtml,
+  buildGeneralEmailContent,
   estimateBase64Bytes,
   isOriginAllowed,
   isValidEmail,
@@ -77,46 +77,10 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
       );
     }
 
-    const formType = stripCrlf(payload.form_type || "General Lead", 100);
-    const subject = stripCrlf(payload.subject || `Inquiry from ${senderName}: ${formType}`, 180);
-    const phone = stripCrlf(payload.phone || "Not provided", 40);
-    const companyName = stripCrlf(payload.company_name || "N/A", 120);
-    const productOrService = stripCrlf(payload.product || payload.service || "N/A", 160);
-    const messageContent = String(
-      payload.message || payload.comments || payload.description || "No message provided"
-    ).slice(0, 5000);
-
-    const plainText = `
-New inquiry received from website:
-
-- Form Type: ${formType}
-- Name: ${senderName}
-- Email: ${rawUserEmail}
-- Phone: ${phone}
-- Company: ${companyName}
-- Product/Service: ${productOrService}
-
-Message:
-${messageContent}
-    `.trim();
-
-    const safeHtml = `
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"></head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #0f172a; background: #f8fafc; padding: 20px;">
-  <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px;">
-    <h2 style="margin: 0 0 16px 0; font-size: 18px; color: #0f172a;">${escapeHtml(formType)}</h2>
-    <p style="margin: 4px 0; font-size: 14px;"><strong>Name:</strong> ${escapeHtml(senderName)}</p>
-    <p style="margin: 4px 0; font-size: 14px;"><strong>Email:</strong> ${escapeHtml(rawUserEmail)}</p>
-    <p style="margin: 4px 0; font-size: 14px;"><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-    <p style="margin: 4px 0; font-size: 14px;"><strong>Company:</strong> ${escapeHtml(companyName)}</p>
-    <p style="margin: 4px 0 16px 0; font-size: 14px;"><strong>Product / Service:</strong> ${escapeHtml(productOrService)}</p>
-    <div style="background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; white-space: pre-wrap; font-size: 13px; color: #334155;">${escapeHtml(messageContent)}</div>
-  </div>
-</body>
-</html>
-    `.trim();
+    const { subject, plainText, html: safeHtml } = buildGeneralEmailContent(
+      payload,
+      requestedRecipient
+    );
 
     const attachments: ResendAttachment[] = [];
     const rawResumeBase64 =

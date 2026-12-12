@@ -80,9 +80,13 @@ export async function submitCareersForm(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        application_category: isIntern ? "internship" : "job",
         form_type: isIntern
           ? `Internship Application: ${cleanPosition}`
           : `Job Application: ${cleanPosition}`,
+        position: cleanPosition,
+        experience: formData.experience,
+        resume_url: formData.resumeUrl,
         full_name: formData.name,
         email: formData.email,
         phone: formData.phone,
