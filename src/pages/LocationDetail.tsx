@@ -36,7 +36,9 @@ export default function LocationDetail() {
         locationSchema={{
           cityName: loc.cityName,
           address: loc.address,
-          region: "Tamil Nadu",
+          region: loc.region || "Tamil Nadu",
+          areaType: loc.areaType || "City",
+          serviceAreas: loc.serviceAreas,
         }}
       />
 
@@ -199,6 +201,47 @@ export default function LocationDetail() {
           </div>
         </section>
       )}
+
+      {/* Regional & National Internal Links for SEO Discovery */}
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-12 mb-12 z-10">
+        <div className="p-6 sm:p-8 rounded-[24px] border border-slate-200 bg-white shadow-sm">
+          <h2 className="text-lg font-bold text-slate-900 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
+            Explore Inzovate Technologies Hubs Across Tamil Nadu &amp; India
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {[
+              { slug: "tamil-nadu", label: "All 38 Districts (Tamil Nadu)" },
+              { slug: "india", label: "Pan-India Software Engineering" },
+              { slug: "coimbatore", label: "Coimbatore" },
+              { slug: "chennai", label: "Chennai" },
+              { slug: "bhavani", label: "Bhavani (HQ)" },
+              { slug: "erode", label: "Erode" },
+              { slug: "salem", label: "Salem" },
+              { slug: "namakkal", label: "Namakkal" },
+              { slug: "tiruchengode", label: "Tiruchengode" },
+              { slug: "tiruppur", label: "Tiruppur" },
+              { slug: "madurai", label: "Madurai" },
+              { slug: "trichy", label: "Trichy" },
+              { slug: "karur", label: "Karur" },
+              { slug: "hosur", label: "Hosur" },
+              { slug: "vellore", label: "Vellore" },
+              { slug: "tirunelveli", label: "Tirunelveli" },
+              { slug: "thanjavur", label: "Thanjavur" },
+              { slug: "dindigul", label: "Dindigul" },
+            ]
+              .filter((item) => item.slug !== loc.slug)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/locations/${item.slug}`}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+          </div>
+        </div>
+      </section>
 
       {/* Consultation Modal */}
       <DemoModal

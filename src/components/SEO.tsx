@@ -35,6 +35,8 @@ export interface SEOProps {
     cityName: string;
     address: string;
     region: string;
+    areaType?: "City" | "State" | "Country";
+    serviceAreas?: string[];
   };
   articleSchema?: {
     headline: string;
@@ -142,7 +144,7 @@ export default function SEO({
     // Organization & Primary LocalBusiness Schema
     const orgSchema: any = {
       "@context": "https://schema.org",
-      "@type": ["Organization", "Corporation", "ITBusiness"],
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SEO_CONFIG.siteUrl}/#organization`,
       name: SEO_CONFIG.legalName,
       alternateName: SEO_CONFIG.brandName,
@@ -167,28 +169,34 @@ export default function SEO({
         longitude: "77.6826",
       },
       areaServed: [
-        { "@type": "City", name: "Bhavani" },
-        { "@type": "City", name: "Erode" },
-        { "@type": "City", name: "Salem" },
-        { "@type": "City", name: "Tiruchengode • Namakkal • Komarapalayam" },
-        { "@type": "City", name: "Namakkal" },
-        { "@type": "City", name: "Coimbatore" },
+        { "@type": "Country", name: "India" },
         { "@type": "State", name: "Tamil Nadu" },
+        { "@type": "City", name: "Chennai" },
+        { "@type": "City", name: "Coimbatore" },
+        { "@type": "City", name: "Madurai" },
+        { "@type": "City", name: "Tiruchirappalli" },
+        { "@type": "City", name: "Salem" },
+        { "@type": "City", name: "Erode" },
+        { "@type": "City", name: "Bhavani" },
+        { "@type": "City", name: "Tiruchengode" },
+        { "@type": "City", name: "Namakkal" },
+        { "@type": "City", name: "Tiruppur" },
+        { "@type": "City", name: "Karur" },
+        { "@type": "City", name: "Hosur" },
+        { "@type": "City", name: "Vellore" },
+        { "@type": "City", name: "Tirunelveli" },
+        { "@type": "City", name: "Thanjavur" },
+        { "@type": "City", name: "Dindigul" },
       ],
       knowsAbout: [
-        "Zoho CRM Partner",
-        "Best Software Development Company in Erode",
-        "CRM Services",
-        "Custom Software Development",
-        "Web Application Development",
-        "Mobile App Development",
-        "UI/UX Design",
-        "Cloud Computing",
+        "Custom ERP Software Development India",
+        "Custom CRM Development Partner",
+        "HRMS & Biometric Payroll Software",
+        "GST Billing & E-Invoicing Software",
+        "Enterprise Web & Mobile App Development",
         "AWS Cloud Consulting Partner",
         "Zoho CRM Consulting and Implementation",
-        "Custom ERP Systems",
-        "Digital Transformation",
-        "IT Infrastructure Support",
+        "AI Automation & Business Intelligence",
       ],
     };
     schemas.push(orgSchema);
@@ -209,6 +217,18 @@ export default function SEO({
 
     // Location Schema if specific location page
     if (locationSchema) {
+      const locAreaType = locationSchema.areaType || "City";
+      const areaList =
+        locationSchema.serviceAreas && locationSchema.serviceAreas.length > 0
+          ? [
+              { "@type": locAreaType, name: locationSchema.cityName },
+              ...locationSchema.serviceAreas.slice(0, 15).map((area) => ({
+                "@type": "Place",
+                name: area,
+              })),
+            ]
+          : { "@type": locAreaType, name: locationSchema.cityName };
+
       const locSchema = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -223,10 +243,7 @@ export default function SEO({
           addressRegion: locationSchema.region,
           addressCountry: "IN",
         },
-        areaServed: {
-          "@type": "City",
-          name: locationSchema.cityName,
-        },
+        areaServed: areaList,
       };
       schemas.push(locSchema);
     }

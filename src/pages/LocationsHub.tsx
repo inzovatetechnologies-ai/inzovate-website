@@ -11,6 +11,24 @@ export default function LocationsHub() {
     .map((slug) => LOCATION_DATA[slug])
     .filter(Boolean);
 
+  const regionalHubSlugs = [
+    "erode",
+    "namakkal",
+    "chennai",
+    "tiruppur",
+    "madurai",
+    "trichy",
+    "karur",
+    "hosur",
+    "vellore",
+    "tirunelveli",
+    "thanjavur",
+    "dindigul",
+  ];
+  const regionalLocationsList = regionalHubSlugs
+    .map((slug) => LOCATION_DATA[slug])
+    .filter(Boolean);
+
   const gridRef = useRef<HTMLElement>(null);
   const gridInView = useInView(gridRef, { once: true, amount: 0.05 });
 
@@ -20,8 +38,8 @@ export default function LocationsHub() {
   return (
     <main className="bg-[#F8FAFC] text-slate-900 min-h-screen pt-16 sm:pt-20 pb-16 overflow-hidden">
       <SEO
-        title="Our Operating Locations | IT Company in Bhavani, Tiruchengode • Namakkal • Komarapalayam, Salem"
-        description="Inzovate Technologies Private Limited operates across Bhavani, Tiruchengode • Namakkal • Komarapalayam, and Salem, providing software development, web design, cloud, and IT consulting."
+        title="Best IT & Software Development Company Locations Across Tamil Nadu & India | Inzovate"
+        description="Inzovate Technologies Private Limited operates offices in Bhavani, Coimbatore, Salem, and Tiruchengode • Namakkal • Komarapalayam—serving all 38 districts of Tamil Nadu and pan-India enterprises."
         canonicalUrl="https://inzovate-technologies.com/locations"
         breadcrumbs={[
           { name: "Home", url: "/" },
@@ -110,6 +128,94 @@ export default function LocationsHub() {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Pan-India & All 38 Tamil Nadu Districts Pillar Cards */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Link
+            to="/locations/tamil-nadu"
+            className="group p-8 rounded-[24px] border border-blue-200 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/60 hover:border-blue-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center">
+                  <Sparkles size={20} />
+                </div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">State-Wide Coverage</span>
+              </div>
+              <h2 className="text-2xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
+                All 38 Districts of Tamil Nadu
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                Custom ERP, CRM, HRMS payroll, GST billing, and web applications serving manufacturers, exporters, hospitals, and colleges across every district in Tamil Nadu.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-blue-100 flex items-center justify-between text-xs font-bold text-blue-700">
+              <span>Explore All 38 Tamil Nadu Districts</span>
+              <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            to="/locations/india"
+            className="group p-8 rounded-[24px] border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-slate-50 hover:border-indigo-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center">
+                  <Globe size={20} />
+                </div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Pan-India Delivery</span>
+              </div>
+              <h2 className="text-2xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
+                Enterprise Software Across India
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                Serving fast-growing businesses across Chennai, Bengaluru, Hyderabad, Mumbai, Pune, Delhi NCR, and Kochi with scalable cloud &amp; SaaS systems.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-indigo-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+              <span>Explore Pan-India Solutions</span>
+              <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform" />
+            </div>
+          </Link>
+        </div>
+
+        {/* Regional District Service Hubs */}
+        <div className="mt-16">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+              Major District Delivery Hubs
+            </h2>
+            <p className="text-sm text-slate-600">
+              Dedicated custom ERP, CRM, payroll, web, and AWS cloud solutions tailored for major Tamil Nadu industrial centers.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {regionalLocationsList.map((loc) => (
+              <Link
+                key={loc.slug}
+                to={`/locations/${loc.slug}`}
+                className="group p-6 rounded-[20px] border border-slate-200 bg-white hover:border-blue-400/60 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <MapPin size={18} className="text-blue-600 flex-shrink-0" />
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                      {loc.cityName}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                    {loc.metaDescription}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between text-[11px] font-bold text-blue-600">
+                  <span>View {loc.cityName}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

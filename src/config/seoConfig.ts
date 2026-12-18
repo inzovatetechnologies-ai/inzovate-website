@@ -33,9 +33,9 @@ export const SEO_CONFIG = {
   legalName: "INZOVATE TECHNOLOGIES PRIVATE LIMITED",
   brandName: "Inzovate Technologies",
   siteUrl: "https://inzovate-technologies.com",
-  defaultTitle: "Inzovate Technologies | IT Company & Software Development in Tamil Nadu",
+  defaultTitle: "Inzovate Technologies | Best IT & Software Development Company in Tamil Nadu & India",
   defaultDescription:
-    "INZOVATE TECHNOLOGIES PRIVATE LIMITED is a technology and software development company providing custom software, web development, mobile apps, AWS cloud, UI/UX design, and IT consulting across Bhavani, Erode, Salem, Tiruchengode • Namakkal • Komarapalayam, and Coimbatore.",
+    "INZOVATE TECHNOLOGIES PRIVATE LIMITED is a leading IT and custom software development company in Tamil Nadu & India, delivering enterprise ERP, CRM, HRMS payroll, GST billing, web apps, mobile apps, AI automation, and AWS cloud solutions across Coimbatore, Chennai, Salem, Erode, Bhavani, Namakkal & pan-India.",
   defaultKeywords: SEO_KEYWORDS_STRING,
   keywordsList: ALL_SEO_KEYWORDS,
   categorizedKeywords: CATEGORIZED_SEO_KEYWORDS,

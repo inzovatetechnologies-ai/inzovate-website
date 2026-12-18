@@ -135,50 +135,150 @@ const LOCATIONS = [
   {
     slug: 'bhavani',
     cityName: 'Bhavani',
-    title: 'IT Company in Bhavani | Software & Web Development | Inzovate',
-    heading: 'IT Company & Software Development in Bhavani, Tamil Nadu',
-    description: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED is a software and IT company based in Bhavani, Tamil Nadu. Providing web development, mobile apps, AWS cloud, and custom software for local and global businesses.',
+    title: 'Best IT & Software Development Company in Bhavani | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Bhavani, Tamil Nadu',
+    description: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED is a leading IT and custom software development company in Bhavani, Tamil Nadu, delivering ERP, CRM, HRMS, web apps, mobile apps, and AWS cloud solutions.',
     address: 'INZOVATE TECHNOLOGIES Pvt. Ltd., Rajalakshmi Complex, NH 47, Main Road, near New Bus Stand, Bhavani, Tamil Nadu 638301'
   },
   {
     slug: 'erode',
     cityName: 'Erode',
-    title: 'IT & Software Development Company in Erode | Inzovate Technologies',
-    heading: 'IT & Software Development Company in Erode',
-    description: 'Looking for a top software & web development company in Erode? Inzovate Technologies provides custom software, mobile apps, web design, and cloud solutions for Erode businesses.',
-    address: 'Erode Region Service Hub, Tamil Nadu, India'
+    title: 'Best IT & Software Development Company in Erode | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Erode',
+    description: 'Looking for the best software & web development company in Erode? Inzovate Technologies provides custom ERP, CRM, GST billing, mobile apps, and AWS cloud solutions for Erode businesses.',
+    address: 'Erode Region & Service Hub, Tamil Nadu, India'
   },
   {
     slug: 'coimbatore',
     cityName: 'Coimbatore',
-    title: 'Software Development Company in Coimbatore | Inzovate Technologies',
-    heading: 'Software & Web Development Company in Coimbatore',
-    description: 'Inzovate Technologies delivers enterprise software development, React web applications, AWS cloud infrastructure, and AI automation for companies in Coimbatore.',
+    title: 'Best IT & Software Development Company in Coimbatore | Inzovate Technologies',
+    heading: 'Best IT & Enterprise Software Development Company in Coimbatore',
+    description: 'Inzovate Technologies in Peelamedu, Coimbatore delivers custom enterprise software, ERP, CRM, HRMS, React web applications, mobile apps, AI automation, and AWS cloud consulting.',
     address: 'GRAND BRENTON TECH PARK, Peelamedu Main Road, Coimbatore South, Coimbatore, Tamil Nadu 641028'
   },
   {
     slug: 'salem',
     cityName: 'Salem',
-    title: 'IT & Software Company in Salem | Inzovate Technologies',
-    heading: 'IT & Software Company in Salem, Tamil Nadu',
-    description: 'Inzovate Technologies delivers custom ERP software, web development, mobile applications, and IT consulting for industrial enterprises in Salem.',
+    title: 'Best IT & Software Development Company in Salem | Inzovate Technologies',
+    heading: 'IT & Software Development Company in Salem',
+    description: 'Inzovate Technologies is a premier IT & software development company in Salem serving businesses with custom ERP, CRM, mobile apps, website design, and AWS cloud consulting.',
     address: 'Salem ELCO-SEZ IT Park, Vellakalpatti, Salem, Tamil Nadu 636012'
   },
   {
     slug: 'tiruchengode',
     cityName: 'Tiruchengode • Namakkal • Komarapalayam',
-    title: 'Software & Web Development Company in Tiruchengode • Namakkal • Komarapalayam | Inzovate',
-    heading: 'Software & Web Development Center in Tiruchengode • Namakkal • Komarapalayam',
-    description: 'Inzovate Technologies provides software development, website design, and cloud solutions for educational institutions, textile units, and businesses in Tiruchengode • Namakkal • Komarapalayam.',
+    title: 'IT & Software Company in Tiruchengode • Namakkal • Komarapalayam | Inzovate',
+    heading: 'IT & Software Delivery Center in Tiruchengode • Namakkal • Komarapalayam',
+    description: 'Inzovate Technologies serves Tiruchengode, Namakkal, and Komarapalayam with custom software development, ERP, CRM, web applications, mobile apps, and IT consulting.',
     address: 'Tiruchengode, Namakkal and Komarapalayam, Tamil Nadu'
   },
   {
     slug: 'namakkal',
     cityName: 'Namakkal',
-    title: 'IT Services & Software Company in Namakkal | Inzovate Technologies',
-    heading: 'IT Services & Software Development in Namakkal',
-    description: 'Inzovate Technologies provides custom software engineering, website development, and cloud services for poultry, logistics, and manufacturing businesses in Namakkal.',
-    address: 'Namakkal Service Hub, Tamil Nadu, India'
+    title: 'Best IT & Software Development Company in Namakkal | Inzovate Technologies',
+    heading: 'IT & Software Development Company in Namakkal',
+    description: 'Inzovate Technologies is a top IT company serving Namakkal with custom transport/fleet ERP, poultry software, GST billing, CRM, web development, and AWS cloud integration.',
+    address: 'Namakkal Region & Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'tamil-nadu',
+    cityName: 'Tamil Nadu',
+    region: 'Tamil Nadu',
+    areaType: 'State',
+    title: 'Best IT & Software Development Company in Tamil Nadu | Inzovate Technologies',
+    heading: 'Best IT & Custom Software Development Company Across All 38 Districts of Tamil Nadu',
+    description: 'Inzovate Technologies is a top custom software, ERP, CRM, HRMS, web development, and AWS cloud company serving businesses across all 38 districts of Tamil Nadu.',
+    address: 'Serving All 38 Districts of Tamil Nadu (Corporate HQ: Bhavani | Hubs: Coimbatore, Salem)'
+  },
+  {
+    slug: 'india',
+    cityName: 'India',
+    region: 'India',
+    areaType: 'Country',
+    title: 'Best Custom Software, ERP, CRM & Cloud Development Company in India | Inzovate',
+    heading: 'Enterprise Custom Software, ERP, CRM & Cloud Engineering Company in India',
+    description: 'INZOVATE TECHNOLOGIES PRIVATE LIMITED builds scalable custom ERP, CRM, HRMS, SaaS platforms, AI automation, mobile apps, and AWS cloud systems for enterprises and SMEs across India.',
+    address: 'Headquartered in Tamil Nadu, India — Serving Clients Pan-India'
+  },
+  {
+    slug: 'chennai',
+    cityName: 'Chennai',
+    title: 'Best IT & Custom Software Development Company in Chennai | Inzovate Technologies',
+    heading: 'Enterprise IT, SaaS & Custom Software Development in Chennai',
+    description: 'Inzovate Technologies serves Chennai enterprises and startups across OMR, Guindy, and Ambattur with SaaS engineering, custom ERP/CRM, React web apps, mobile apps, and AWS cloud consulting.',
+    address: 'Chennai Enterprise Delivery Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'tiruppur',
+    cityName: 'Tiruppur',
+    title: 'IT, Textile ERP & Payroll Software Company in Tiruppur | Inzovate Technologies',
+    heading: 'IT, Textile ERP & Biometric Payroll Software Company in Tiruppur',
+    description: 'Best software company for Tiruppur garment exporters, knitting & dyeing units. Custom textile ERP, biometric attendance payroll HRMS, GST billing, and CRM by Inzovate Technologies.',
+    address: 'Tiruppur Textile Corridor Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'madurai',
+    cityName: 'Madurai',
+    title: 'Best IT & Software Development Company in Madurai | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Madurai',
+    description: 'Inzovate Technologies provides custom ERP, hospital & clinic CRM, retail billing software, websites, and mobile apps for businesses across Madurai, Tamil Nadu.',
+    address: 'Madurai Regional Delivery Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'trichy',
+    cityName: 'Tiruchirappalli (Trichy)',
+    title: 'IT & Software Development Company in Trichy (Tiruchirappalli) | Inzovate',
+    heading: 'IT & Custom Software Development Company in Tiruchirappalli (Trichy)',
+    description: 'Custom engineering ERP, fabrication & BHEL vendor inventory software, college portals, web development, and AWS cloud services in Tiruchirappalli (Trichy) by Inzovate Technologies.',
+    address: 'Tiruchirappalli (Trichy) Regional Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'karur',
+    cityName: 'Karur',
+    title: 'IT, Textile Export ERP & Software Company in Karur | Inzovate Technologies',
+    heading: 'IT, Textile ERP & Custom Software Company in Karur',
+    description: 'Custom home-textile export ERP, bus body building project management, paper mill billing, and web development in Karur by Inzovate Technologies.',
+    address: 'Karur Industrial & Export Corridor Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'hosur',
+    cityName: 'Hosur (Krishnagiri)',
+    title: 'IT, Manufacturing ERP & Automation Software Company in Hosur | Inzovate',
+    heading: 'IT, Manufacturing ERP & Industrial Software Company in Hosur',
+    description: 'Inzovate Technologies delivers custom auto-ancillary manufacturing ERP, biometric HRMS payroll, supply chain software, and AWS cloud solutions for Hosur SIPCOT industries.',
+    address: 'Hosur SIPCOT & Krishnagiri Industrial Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'vellore',
+    cityName: 'Vellore',
+    title: 'IT & Custom Software Development Company in Vellore | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Vellore',
+    description: 'Inzovate Technologies offers healthcare CRM, hospital/clinic portals, leather export ERP, educational software, and web development in Vellore, Ranipet, and Ambur.',
+    address: 'Vellore & Ranipet Regional Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'tirunelveli',
+    cityName: 'Tirunelveli',
+    title: 'IT & Software Development Company in Tirunelveli | Inzovate Technologies',
+    heading: 'IT & Software Development Company in Tirunelveli',
+    description: 'Inzovate Technologies provides custom ERP, wholesale billing software, websites, mobile apps, and cloud hosting in Tirunelveli, Palayamkottai, and Thoothukudi.',
+    address: 'Tirunelveli & Southern TN Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'thanjavur',
+    cityName: 'Thanjavur',
+    title: 'IT & Software Development Company in Thanjavur | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Thanjavur',
+    description: 'Custom agro & rice mill ERP, hospital & college CRM, GST billing software, websites, and cloud solutions in Thanjavur & Kumbakonam by Inzovate Technologies.',
+    address: 'Thanjavur & Delta Region Service Hub, Tamil Nadu, India'
+  },
+  {
+    slug: 'dindigul',
+    cityName: 'Dindigul',
+    title: 'IT, Spinning Mill ERP & Software Company in Dindigul | Inzovate Technologies',
+    heading: 'IT & Custom Software Development Company in Dindigul',
+    description: 'Inzovate Technologies delivers spinning mill ERP, biometric payroll HRMS, cold storage & agro trade billing, and custom web apps in Dindigul & Palani.',
+    address: 'Dindigul Industrial & Agro Service Hub, Tamil Nadu, India'
   }
 ];
 
@@ -451,7 +551,7 @@ function generatePrerenderedHtml(baseTemplate, page) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": ["Organization", "Corporation", "ITBusiness"],
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${SITE_URL}/#organization`,
       name: "INZOVATE TECHNOLOGIES PRIVATE LIMITED",
       alternateName: "Inzovate Technologies",
@@ -459,6 +559,8 @@ function generatePrerenderedHtml(baseTemplate, page) {
       logo: `${SITE_URL}/inzovate-logo.png`,
       description: page.description,
       keywords: pageKeywords,
+      telephone: "+91 9342008797",
+      email: "inzovatetechnologies@gmail.com",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Rajalakshmi Complex, NH 47, Main Road, near New Bus Stand",
@@ -466,7 +568,21 @@ function generatePrerenderedHtml(baseTemplate, page) {
         addressRegion: "Tamil Nadu",
         postalCode: "638301",
         addressCountry: "IN"
-      }
+      },
+      areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "State", name: "Tamil Nadu" },
+        { "@type": "City", name: "Coimbatore" },
+        { "@type": "City", name: "Chennai" },
+        { "@type": "City", name: "Salem" },
+        { "@type": "City", name: "Erode" },
+        { "@type": "City", name: "Namakkal" },
+        { "@type": "City", name: "Tiruppur" },
+        { "@type": "City", name: "Madurai" },
+        { "@type": "City", name: "Tiruchirappalli" },
+        { "@type": "City", name: "Karur" },
+        { "@type": "City", name: "Hosur" }
+      ]
     },
     {
       "@context": "https://schema.org",
@@ -602,6 +718,9 @@ function generateSitemap(pages) {
     if (p.route === '/') {
       priority = '1.0';
       changefreq = 'daily';
+    } else if (['/locations/tamil-nadu', '/locations/india'].includes(p.route)) {
+      priority = '0.95';
+      changefreq = 'weekly';
     } else if (['/about', '/products', '/services', '/contact', '/blogs', '/company', '/careers', '/strategic-partnerships', '/locations', '/crm-by-industry'].includes(p.route)) {
       priority = '0.9';
       changefreq = 'weekly';
@@ -609,9 +728,9 @@ function generateSitemap(pages) {
       priority = '0.5';
       changefreq = 'monthly';
     } else if (p.route.startsWith('/locations/')) {
-      priority = '0.8';
-      changefreq = 'monthly';
-    } else if (p.route.startsWith('/how-to-implement') || p.route.startsWith('/role-of-ai') || p.route.startsWith('/ai-automation') || p.route.startsWith('/crm-for-service-based-businesses') || p.route.startsWith('/crm-vs-erp') || p.route.startsWith('/10-essential-crm-features')) {
+      priority = '0.85';
+      changefreq = 'weekly';
+    } else if (p.route.startsWith('/how-to-implement') || p.route.startsWith('/role-of-ai') || p.route.startsWith('/ai-automation') || p.route.startsWith('/crm-for-service-based-businesses') || p.route.startsWith('/crm-vs-erp') || p.route.startsWith('/10-essential-crm-features') || p.route.startsWith('/gst-billing') || p.route.startsWith('/hrms-biometric')) {
       priority = '0.95';
       changefreq = 'weekly';
     }

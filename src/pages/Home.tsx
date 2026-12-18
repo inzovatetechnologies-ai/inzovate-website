@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -24,7 +24,7 @@ import HomePricingPromoIcon from "../components/HomePricingPromoIcon";
 import HomeGrowthSections from "../components/HomeGrowthSections";
 import HomeTrustExtras from "../components/HomeTrustExtras";
 import AnimatedTechBackground from "../components/AnimatedTechBackground";
-import Earth3DGlobe from "../components/Earth3DGlobe";
+const Earth3DGlobe = lazy(() => import("../components/Earth3DGlobe"));
 import Skiper39 from "@/components/ui/skiper39";
 import {
   FlaticonCloudComputing,
@@ -507,7 +507,9 @@ export default function Home() {
             {/* Center Column: Dedicated Unobstructed 3D Rotating Earth Spotlight */}
             <div className="lg:col-span-3 flex items-center justify-center relative z-10 pointer-events-none">
               <div className="w-[340px] h-[340px] sm:w-[420px] sm:h-[420px] lg:w-[440px] lg:h-[440px] xl:w-[500px] xl:h-[500px] lg:-mx-16 xl:-mx-20 flex items-center justify-center">
-                <Earth3DGlobe className="w-full h-full" />
+                <Suspense fallback={<div className="w-full h-full rounded-full bg-gradient-to-br from-blue-500/15 via-cyan-400/10 to-indigo-500/15 animate-pulse" />}>
+                  <Earth3DGlobe className="w-full h-full" />
+                </Suspense>
               </div>
             </div>
 
