@@ -303,6 +303,19 @@ const PAGES = [
     ]
   },
   {
+    route: '/hrms-biometric-attendance-automated-payroll-guide',
+    title: 'HRMS, Biometric Attendance & Automated Payroll Software Guide | Inzovate Technologies',
+    heading: 'HRMS, Biometric Attendance & Automated Payroll Software: A Complete Guide for Indian SMEs & Factories',
+    description: 'Automate employee attendance, biometric device sync, shift scheduling, PF/ESI/TDS payroll calculations, and employee self-service portals with custom HRMS software by Inzovate Technologies.',
+    image: '/hrms-payroll-biometric-2026.jpg',
+    features: [
+      'Real-Time Biometric & Geo-Fenced Attendance Sync',
+      'Automated Monthly Payroll, PF, ESI & TDS Calculation',
+      'Multi-Shift & Factory Overtime Scheduling',
+      'Employee Self-Service Portal & Payslip Generation'
+    ]
+  },
+  {
     route: '/10-essential-crm-features-every-growing-business-needs-in-2026',
     title: '10 Essential CRM Features Every Growing Business Needs in 2026 | Inzovate',
     heading: '10 Essential CRM Features Every Growing Business Needs in 2026',
