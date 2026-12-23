@@ -16,6 +16,9 @@ const whoWeAreItems = [
   { name: "Home & Overview", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Company Profile", href: "/company" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Cost & ROI Calculator", href: "/cost-calculator" },
+  { name: "Internships & Courses", href: "/internships" },
   { name: "Strategic Partnerships", href: "/strategic-partnerships" },
   { name: "Locations Hub", href: "/locations" },
 ];

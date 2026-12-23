@@ -21,7 +21,9 @@ const NAV_COLS = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Company Profile', href: '/company' },
+      { label: 'Case Studies', href: '/case-studies' },
       { label: 'Careers', href: '/careers' },
+      { label: 'Internships & Courses', href: '/internships' },
       { label: 'Blogs', href: '/blogs' },
       { label: 'Partnerships', href: '/strategic-partnerships' },
       { label: 'Locations Hub', href: '/locations' },
@@ -34,6 +36,7 @@ const NAV_COLS = [
       { label: 'Products', href: '/products' },
       { label: 'Services', href: '/services' },
       { label: 'Pricing Plans', href: '/pricing' },
+      { label: 'Cost & ROI Calculator', href: '/cost-calculator' },
       { label: 'Web Development', href: '/services/web-development' },
       { label: 'Software Engineering', href: '/services/software-development' },
       { label: 'AWS Cloud Services', href: '/services/aws-services' },

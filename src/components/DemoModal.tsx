@@ -98,6 +98,9 @@ export default function DemoModal({
 
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [meetingDate, setMeetingDate] = useState("");
+  const [meetingSlot, setMeetingSlot] = useState("");
+  const DEMO_SLOTS = ["10:00 AM IST", "11:30 AM IST", "02:30 PM IST", "04:00 PM IST", "05:30 PM IST"];
 
   const isInternshipMode = Boolean(
     isJobApplication && /internship|intern\b|academic mou/i.test(form.position || defaultProduct)
@@ -174,6 +177,8 @@ export default function DemoModal({
       message: "",
     });
     setResumeFile(null);
+    setMeetingDate("");
+    setMeetingSlot("");
   };
 
   const validate = () => {
@@ -230,6 +235,10 @@ export default function DemoModal({
         setState("error");
       }
     } else if (isServiceInquiry) {
+      const slotNote =
+        meetingDate || meetingSlot
+          ? `\n\n[Preferred Meeting Slot]: ${meetingDate || "Flexible Date"} · ${meetingSlot || "Flexible Time"}`
+          : "";
       // SERVICE FORM -> Service Consultation
       const success = await sendUnifiedEmail({
         form_type: "Service Consultation",
@@ -242,7 +251,7 @@ export default function DemoModal({
         company_size: form.size,
         inquiry_purpose: "",
         subject: "",
-        message: form.message,
+        message: `${form.message}${slotNote}`,
       });
 
       if (success) {
@@ -252,6 +261,10 @@ export default function DemoModal({
         setState("error");
       }
     } else {
+      const slotNote =
+        meetingDate || meetingSlot
+          ? `\n\n[Preferred Demo Slot]: ${meetingDate || "Flexible Date"} · ${meetingSlot || "Flexible Time"}`
+          : "";
       // PRODUCT FORM -> Product Demo Request
       const success = await sendUnifiedEmail({
         form_type: "Product Demo Request",
@@ -264,7 +277,7 @@ export default function DemoModal({
         company_size: form.size,
         inquiry_purpose: "",
         subject: "",
-        message: form.message,
+        message: `${form.message}${slotNote}`,
       });
 
       if (success) {
@@ -547,6 +560,39 @@ export default function DemoModal({
                           </option>
                         ))}
                       </select>
+                    </div>
+                  </div>
+                )}
+
+                {!isJobApplication && (
+                  <div className="mb-4 p-3.5 rounded-2xl border border-blue-100 bg-blue-50/40 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-slate-800">
+                        Preferred Date &amp; Time Slot (Optional)
+                      </span>
+                      <input
+                        type="date"
+                        min={new Date().toISOString().split("T")[0]}
+                        value={meetingDate}
+                        onChange={(e) => setMeetingDate(e.target.value)}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 focus:border-blue-600 focus:outline-none"
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {DEMO_SLOTS.map((slot) => (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setMeetingSlot(meetingSlot === slot ? "" : slot)}
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                            meetingSlot === slot
+                              ? "bg-blue-600 text-white"
+                              : "bg-white border border-slate-200 text-slate-700 hover:border-blue-300"
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 )}

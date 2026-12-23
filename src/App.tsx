@@ -19,6 +19,9 @@ const LocationsHub = lazy(() => import("./pages/LocationsHub"));
 const LocationDetail = lazy(() => import("./pages/LocationDetail"));
 const Partnerships = lazy(() => import("./pages/Partnerships"));
 const Careers = lazy(() => import("./pages/Careers"));
+const Internships = lazy(() => import("./pages/Internships"));
+const CostCalculator = lazy(() => import("./pages/CostCalculator"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const VerifyCertificate = lazy(() => import("./pages/VerifyCertificate"));
 const Blog = lazy(() => import("./pages/blog"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -207,6 +210,10 @@ function Layout() {
             <Route path="/partnerships" element={<Navigate to="/strategic-partnerships" replace />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/career" element={<Navigate to="/careers" replace />} />
+            <Route path="/internships" element={<Internships />} />
+            <Route path="/courses" element={<Navigate to="/internships" replace />} />
+            <Route path="/cost-calculator" element={<CostCalculator />} />
+            <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/blogs" element={<Blog />} />
             <Route path="/blog" element={<Navigate to="/blogs" replace />} />
             <Route path="/blogs/:postSlug" element={<BlogPostRedirect />} />
@@ -215,6 +222,7 @@ function Layout() {
             <Route path="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" element={<Blog />} />
             <Route path="/gst-billing-einvoicing-inventory-automation-guide" element={<Blog />} />
             <Route path="/hrms-biometric-attendance-automated-payroll-guide" element={<Blog />} />
+            <Route path="/how-hands-on-corporate-internships-bridge-the-tech-talent-gap" element={<Blog />} />
             <Route path="/crm-vs-erp-difference-which-does-your-business-need" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
             <Route path="/crm-vs-erp" element={<Navigate to="/crm-vs-erp-whats-the-difference-and-which-does-your-business-need" replace />} />
             <Route path="/10-essential-crm-features-every-growing-business-needs-in-2026" element={<Blog />} />

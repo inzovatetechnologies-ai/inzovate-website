@@ -332,6 +332,24 @@ const PAGES = [
     description: 'Explore job openings and career opportunities for software engineers, React developers, Node.js architects, and UI/UX designers at Inzovate Technologies.'
   },
   {
+    route: '/internships',
+    title: 'Corporate Internships & Tech Training Courses in Tamil Nadu | Inzovate Technologies',
+    heading: 'Hands-On Corporate Internships & Industry Training Across 21 Tracks',
+    description: 'Join Inzovate Technologies Corporate Internship & Training Program across Bhavani, Coimbatore, Salem, Erode & Namakkal with live projects and verified certificates.'
+  },
+  {
+    route: '/cost-calculator',
+    title: 'Software Development Cost & ROI Calculator India | Inzovate Technologies',
+    heading: 'Calculate Your Custom ERP, CRM, HRMS, Web or Mobile App Cost & Timeline',
+    description: 'Estimate custom ERP, CRM, HRMS payroll, mobile app, or web development cost and delivery timeline in seconds with Inzovate Technologies interactive ROI calculator.'
+  },
+  {
+    route: '/case-studies',
+    title: 'Software Case Studies & Client Outcomes | Inzovate Technologies',
+    heading: 'Enterprise Case Studies Across Textile ERP, Fleet CRM, Biometric Payroll & Cloud',
+    description: 'Explore how Inzovate Technologies transforms textile mills, factories, logistics fleets, and enterprises across Tamil Nadu & India with custom software solutions.'
+  },
+  {
     route: '/blogs',
     title: 'Tech Insights & Business Strategy Blogs | Inzovate Technologies',
     heading: 'Engineering Insights, Zoho CRM Guides & Tech Blogs',
@@ -413,6 +431,18 @@ const PAGES = [
       'Automated Monthly Payroll, PF, ESI & TDS Calculation',
       'Multi-Shift & Factory Overtime Scheduling',
       'Employee Self-Service Portal & Payslip Generation'
+    ]
+  },
+  {
+    route: '/how-hands-on-corporate-internships-bridge-the-tech-talent-gap',
+    title: 'Hands-On Corporate Internships for College Students in Tamil Nadu | Inzovate',
+    heading: 'How Hands-on Corporate Internships Bridge the Tech Talent Gap for College Students',
+    description: 'Discover how real-world corporate internships across React, AI, AWS Cloud, HR, and BDE bridge the campus-to-corporate skills gap for college students in Tamil Nadu.',
+    image: '/corporate-internships-2026.jpg',
+    features: [
+      '21 Industry-Aligned Technical, HR & BDE Tracks',
+      'Live Git Collaboration & Production Project Mentorship',
+      'University-Compliant Logbooks & Verified Certification'
     ]
   },
   {

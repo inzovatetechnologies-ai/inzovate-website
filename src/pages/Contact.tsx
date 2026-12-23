@@ -131,6 +131,9 @@ export default function Contact() {
     subject: "",
     message: "",
   });
+  const [meetingDate, setMeetingDate] = useState("");
+  const [meetingSlot, setMeetingSlot] = useState("");
+  const MEETING_SLOTS = ["10:00 AM IST", "11:30 AM IST", "02:30 PM IST", "04:00 PM IST", "05:30 PM IST"];
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -214,15 +217,20 @@ export default function Contact() {
     setErrors({});
     setStatus("loading");
 
+    const slotNote =
+      meetingDate || meetingSlot
+        ? `\n\n[Preferred Consultation Slot]: ${meetingDate || "Flexible Date"} · ${meetingSlot || "Flexible Time"}`
+        : "";
+
     const success = await sendUnifiedEmail({
-      form_type: "Let's Talk Inquiry",
+      form_type: meetingDate || meetingSlot ? "Meeting Booking & Inquiry" : "Let's Talk Inquiry",
       full_name: form.name,
       company_name: form.company,
       email: form.email,
       phone: form.phone,
       inquiry_purpose: form.service,
       subject: form.subject || `Inquiry: ${form.service}`,
-      message: form.message,
+      message: `${form.message}${slotNote}`,
       product: "",
       service: form.service,
       company_size: "",
@@ -233,6 +241,8 @@ export default function Contact() {
 
     if (success) {
       setStatus("success");
+      setMeetingDate("");
+      setMeetingSlot("");
       setForm({
         name: "",
         company: "",
@@ -434,6 +444,39 @@ export default function Contact() {
                       </div>
 
                       {field("subject", "Subject", "text", "How can we help you?", false, HelpCircle, "subject")}
+                    </div>
+
+                    {/* Optional Meeting Date & Time Slot Selector */}
+                    <div className="p-4 rounded-2xl border border-blue-100 bg-blue-50/40 space-y-3 services-fade-down services-delay-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-800">
+                          <Clock className="w-3.5 h-3.5 text-blue-600" />
+                          <span>Book a Consultation Slot (Optional)</span>
+                        </label>
+                        <input
+                          type="date"
+                          min={new Date().toISOString().split("T")[0]}
+                          value={meetingDate}
+                          onChange={(e) => setMeetingDate(e.target.value)}
+                          className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 focus:border-blue-600 focus:outline-none"
+                        />
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {MEETING_SLOTS.map((slot) => (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setMeetingSlot(meetingSlot === slot ? "" : slot)}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                              meetingSlot === slot
+                                ? "bg-blue-600 text-white shadow-xs"
+                                : "bg-white border border-slate-200 text-slate-700 hover:border-blue-300"
+                            }`}
+                          >
+                            {slot}
+                          </button>
+                        ))}
+                      </div>
                     </div>
 
                     {/* Message Textarea (50 Word Limit) */}

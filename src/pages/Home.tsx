@@ -23,6 +23,7 @@ import SEO from "../components/SEO";
 import HomePricingPromoIcon from "../components/HomePricingPromoIcon";
 import HomeGrowthSections from "../components/HomeGrowthSections";
 import HomeTrustExtras from "../components/HomeTrustExtras";
+import ProductPreviewShowcase from "../components/ProductPreviewShowcase";
 import AnimatedTechBackground from "../components/AnimatedTechBackground";
 const Earth3DGlobe = lazy(() => import("../components/Earth3DGlobe"));
 import Skiper39 from "@/components/ui/skiper39";
@@ -1199,6 +1200,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          INTERACTIVE ENTERPRISE PLATFORM SHOWCASE
+      ══════════════════════════════════════════════════════════════ */}
+      <ProductPreviewShowcase />
 
       {/* ══════════════════════════════════════════════════════════════
           SECTION H — FINAL CALL TO ACTION
